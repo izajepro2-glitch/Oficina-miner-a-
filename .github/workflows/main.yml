@@ -1,0 +1,54 @@
+name: Oficina de Agentes IA Secuencial
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Nombre del proyecto (ej. seguridad-minera-basica)'
+        required: true
+        default: 'seguridad-minera-basica'
+      role:
+        description: 'Rol a ejecutar en este turno'
+        required: true
+        type: choice
+        options:
+          - 01-redactor
+          - 02-editor
+          - 03-integrador
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar entorno Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Ejecutar script de automatización del agente
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          PROJECT_NAME: ${{ inputs.project }}
+          ROLE_NAME: ${{ inputs.role }}
+        run: |
+          python3 scripts/run_agent.py
+
+      - name: Realizar Commit y Push automático solo si hay cambios
+        run: |
+          git config --global user.name "AI Office Bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git add proyectos/
+          if git diff --cached --quiet; then
+            echo "No hay cambios detectados en el directorio de proyectos."
+          else
+            git commit -m "Agente Oficina: ${{ inputs.role }} en ${{ inputs.project }}"
+            git push
+            echo "Cambios confirmados y sincronizados en rama main."
+          fi
