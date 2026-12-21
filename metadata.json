@@ -1,0 +1,6 @@
+{
+  "name": "Oficina Cursos Minería",
+  "description": "Oficina de agentes IA y gestión de cursos de minería secuenciales",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
