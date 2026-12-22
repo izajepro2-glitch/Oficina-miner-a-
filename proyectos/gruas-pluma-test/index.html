@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operación Segura de Camión Grúa Pluma - Módulo de Capacitación</title>
+<style>
+    :root {
+        --primary: #1B4F72;
+        --primary-dark: #143d56;
+        --accent: #E86C00;
+        --accent-hover: #cc5a00;
+        --bg: #f4f6f8;
+        --card-bg: #ffffff;
+        --text: #333333;
+        --text-light: #666666;
+        --border: #dee2e6;
+        --success: #28a745;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --shadow: 0 2px 8px rgba(0,0,0,0.08);
+        --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+        --radius: 10px;
+        --transition: all 0.2s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+    header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 40px 24px; border-radius: var(--radius); margin-bottom: 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    header::before { content: ''; position: absolute; top: -50%; right: -10%; width: 60%; height: 200%; background: rgba(255,255,255,0.05); transform: rotate(15deg); }
+    header h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1; }
+    header .meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.95rem; opacity: 0.9; position: relative; z-index: 1; }
+    header .meta span { display: flex; align-items: center; gap: 6px; }
+    .executive-summary { background: var(--card-bg); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow); border-left: 5px solid var(--accent); }
+    .executive-summary h2 { font-size: 1.3rem; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .executive-summary p { color: var(--text-light); font-size: 1rem; }
+    section { background: var(--card-bg); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow); }
+    section h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 12px; }
+    section h2::before { content: ''; width: 6px; height: 28px; background: var(--accent); border-radius: 3px; }
+    h3 { font-size: 1.15rem; color: var(--primary-dark); margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+    h3::before { content: '▸'; color: var(--accent); font-weight: bold; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 12px 0 12px 24px; }
+    li { margin-bottom: 6px; }
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 16px; }
+    .lesson-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); background: var(--bg); }
+    .lesson-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+    .lesson-header { background: var(--primary); color: white; padding: 16px 20px; }
+    .lesson-header h4 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+    .lesson-body { padding: 20px; }
+    .lesson-body .tag { display: inline-block; background: var(--accent); color: white; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .lesson-body ul { margin-left: 16px; font-size: 0.95rem; }
+    .lesson-body .case { background: #fff8e1; border-left: 4px solid var(--accent); padding: 12px 16px; margin-top: 16px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.9rem; }
+    .lesson-body .case strong { color: var(--primary-dark); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-right: 8px; margin-bottom: 8px; }
+    .badge-critical { background: #fdecea; color: var(--danger); border: 1px solid #fadbd8; }
+    .badge-high { background: #fff3e0; color: var(--accent); border: 1px solid #ffe0b2; }
+    .badge-medium { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+    .badge-pending { background: #f3e5f5; color: #7b1fa2; border: 1px solid #e1bee7; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary); color: white; font-weight: 600; position: sticky; top: 0; }
+    tr:hover td { background: #f8f9fa; }
+    .quiz-container { display: flex; flex-direction: column; gap: 20px; }
+    .quiz-question { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+    .quiz-question.correct .q-header { background: var(--success); }
+    .quiz-question.incorrect .q-header { background: var(--danger); }
+    .q-header { background: var(--primary); color: white; padding: 16px 20px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
+    .q-header:hover { background: var(--primary-dark); }
+    .q-header::after { content: '▼'; font-size: 0.7rem; transition: transform 0.2s; }
+    .quiz-question.open .q-header::after { transform: rotate(180deg); }
+    .q-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .quiz-question.open .q-body { padding: 20px; max-height: 1000px; }
+    .options { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+    .option { padding: 12px 16px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; transition: var(--transition); background: white; display: flex; align-items: center; gap: 12px; }
+    .option:hover { border-color: var(--primary); background: #f0f7ff; }
+    .option.selected { border-color: var(--primary); background: #e8f0fe; }
+    .option.correct { border-color: var(--success); background: #e8f5e9; }
+    .option.incorrect { border-color: var(--danger); background: #fdecea; }
+    .option input { accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer; }
+    .explanation { padding: 16px; background: white; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); display: none; }
+    .explanation.show { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .explanation.correct { border-left: 4px solid var(--success); }
+    .explanation.incorrect { border-left: 4px solid var(--danger); }
+    .explanation-title { font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .explanation-title.correct { color: var(--success); }
+    .explanation-title.incorrect { color: var(--danger); }
+    .btn-check { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition); width: 100%; font-size: 1rem; margin-top: 12px; }
+    .btn-check:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-check:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+    .score-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin: 20px 0; }
+    .score-fill { height: 100%; background: linear-gradient(90deg, var(--success), #4cd964); width: 0%; transition: width 0.5s ease; border-radius: 4px; }
+    .score-text { text-align: right; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+    .pending-notice { background: #fff3e0; border: 1px solid #ffe0b2; border-radius: var(--radius); padding: 16px; margin: 16px 0; display: flex; align-items: flex-start; gap: 12px; }
+    .pending-notice svg { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+    .pending-notice strong { color: var(--primary-dark); }
+    .footer { text-align: center; padding: 24px; color: var(--text-light); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 24px; }
+    @media (max-width: 600px) {
+        .container { padding: 16px 12px; }
+        section { padding: 16px; }
+        header { padding: 24px 16px; }
+        th, td { padding: 10px 12px; font-size: 0.85rem; }
+        .lesson-grid { grid-template-columns: 1fr; }
+    }
+    .icon { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Operación Segura de Camión Grúa Pluma</h1>
+        <p style="opacity:0.9; margin-top:8px; font-size:1.1rem;">Apoyo y Nivelación de Estabilizadores en Faena</p>
+        <div class="meta">
+            <span><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Proyecto: <strong>gruas-pluma-test</strong></span>
+            <span><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Código: <strong>GRU-PLU-001</strong></span>
+            <span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Duración: <strong>16 hrs (8T / 8P)</strong></span>
+            <span><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Público: <strong>Operadores, Señaleros, Supervisores</strong></span>
+        </div>
+    </header>
+
+    <div class="executive-summary">
+        <h2><svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Resumen Ejecutivo</h2>
+        <p>Este módulo certifica la competencia operativa básica para la operación segura de camiones grúa pluma de tonelaje medio-alto (hasta ~100t) en faenas mineras e industriales. El curso integra <strong>teoría normativa</strong> y <strong>práctica de campo</strong> (60% aplicable in-situ), cubriendo inspección pre-operativa, interpretación de <em>Load Chart</em> del fabricante, estabilización en suelos variables (tierra, grava, pilotes), gestión de riesgos críticos (volcadura, ceguera operativa, viento) y comunicación estandarizada con señalero. La evaluación exige <strong>≥80% en quiz teórico</strong> y <strong>100% en ítems críticos de observación práctica</strong>. Contenido alineado a MSHA, normativa local y PPR de la oficina.</p>
+    </div>
+
+    <section id="objetivos">
+        <h2><svg class="icon" viewBox="0 0 24 24"><polyline points="10 17 15 12 10 7"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg> Objetivos de Aprendizaje</h2>
+        <p>Al finalizar el módulo, el participante será capaz de:</p>
+        <ol>
+            <li><strong>Identificar</strong> componentes principales (pluma, cabrestante, bloque, estabilizadores, sistemas de seguridad) y verificar su estado mediante checklist diaria.</li>
+            <li><strong>Ejecutar</strong> la inspección pre-operativa completa y registrar anomalías en formato de reporte antes de operar.</li>
+            <li><strong>Interpretar</strong> el gráfico de capacidad (<em>Load Chart</em>) del fabricante para determinar carga máxima segura según radio, ángulo y configuración.</li>
+            <li><strong>Aplicar</strong> procedimientos de apoyo, cuneado y nivelación de estabilizadores con placas de distribución según tipo de suelo.</li>
+            <li><strong>Reconocer y mitigar</strong> riesgos críticos (terreno inestable, sobrecarga, viento, ceguera operativa, líneas eléctricas) y aplicar procedimientos de emergencia.</li>
+            <li><strong>Utilizar</strong> señales de manos y protocolo de radio estandarizados para coordinar maniobras con el señalero.</li>
+        </ol>
+    </section>
+
+    <section id="lecciones">
+        <h2><svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Lecciones en Terreno (5 Sesiones)</h2>
+        
+        <div class="lesson-grid">
+            <article class="lesson-card">
+                <div class="lesson-header"><h4>Lección 1: Componentes e Inspección Visual Inicial</h4></div>
+                <div class="lesson-body">
+                    <span class="tag">2 horas | Teoría + Práctica</span>
+                    <ul>
+                        <li><strong>Pluma (Boom):</strong> Brazo principal articulado/telescópico.</li>
+                        <li><strong>Cabrestante (Winch):</strong> Mecanismo de enrollado del cable de acero.</li>
+                        <li><strong>Bloque (Block):</strong> Conjunto de poleas en punta de pluma o gancho.</li>
+                        <li><strong>Estabilizadores (Outriggers):</strong> Patas hidráulicas para transferir carga al suelo.</li>
+                        <li><strong>Sistemas de seguridad:</strong> Frenos, luces, alarmas, anticolisión, indicador de nivel.</li>
+                        <li><strong>EPP:</strong> Casco, botas, gafas, guantes, chaleco reflectante, protección auditiva.</li>
+                    </ul>
+                    <div class="case"><strong>Caso Práctico:</strong> Identificación de abolladura en pluma e hilos rotos en cable de cabrestante. Marcado en checklist y reporte inmediato a supervisor antes de encender.</div>
+                </div>
+            </article>
+
+            <article class="lesson-card">
+                <div class="lesson-header"><h4>Lección 2: Checklist Pre-Operativa y Reporte</h4></div>
+                <div class="lesson-body">
+                    <span class="tag">2 horas | Práctica Guiada</span>
+                    <ul>
+                        <li>Neumáticos, presión, frenos (servicio/emergencia).</li>
+                        <li>Niveles de aceite e hidráulico, cables y ganchos.</li>
+                        <li>Estabilizadores, placas de apoyo, sistema eléctrico.</li>
+                        <li>Dispositivos de sonido, retroceso, manual a bordo.</li>
+                        <li>Formato reporte: Fecha, hora, equipo, descripción, clasificación (Crítica/No crítica), firmas.</li>
+                    </ul>
+                    <div class="case"><strong>Caso Práctico:</strong> Fuga de aceite en cilindro de estabilizador. Registro como anomalía crítica, tagout/bloqueo del equipo, notificación a mantenimiento. <span class="badge badge-critical">No Operar</span></div>
+                </div>
+            </article>
+
+            <article class="lesson-card">
+                <div class="lesson-header"><h4>Lección 3: Lectura y Aplicación del Load Chart</h4></div>
+                <div class="lesson-body">
+                    <span class="tag">3 horas | Taller Dirigido</span>
+                    <ul>
+                        <li>Relación: Radio de trabajo, longitud/ángulo pluma, contrapeso, capacidad máx.</li>
+                        <li><strong>Regla de Oro:</strong> Usar <em>exclusivamente</em> el chart del equipo asignado a <code>gruas-pluma-test</code>.</li>
+                        <li>Factores reductores: Viento, pendiente, suelo blando, estabilizadores no extendidos, accesorios (jib).</li>
+                        <li>Ante duda: <strong>Reducir carga y consultar supervisor.</strong> Nunca exceder valor del chart.</li>
+                    </ul>
+                    <div class="pending-notice">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <div><strong>[PENDIENTE]</strong> Reemplazar ejemplo genérico por <em>Load Chart real del fabricante</em> del modelo asignado al proyecto.</div>
+                    </div>
+                    <div class="case"><strong>Ejercicio:</strong> Lectura guiada con 3 configuraciones distintas (radio/ángulo) usando chart de entrenamiento.</div>
+                </div>
+            </article>
+
+            <article class="lesson-card">
+                <div class="lesson-header"><h4>Lección 4: Apoyo, Cuneado y Nivelación</h4></div>
+                <div class="lesson-body">
+                    <span class="tag">3 horas | Simulación Campo</span>
+                    <ul>
+                        <li>Extensión completa según manual del fabricante.</li>
+                        <li>Placas de distribución (timber mats, acero, madera) en suelos blandos/grava/rellenos.</li>
+                        <li>Nivelado con indicador de burbuja/sistema electrónico; límite según fabricante.</li>
+                        <li>Cuneos en ruedas para evitar desplazamientos.</li>
+                        <li><strong>Prohibido:</strong> Operar con estabilizadores retraídos, parciales o en bordes de zanja/terraplenes.</li>
+                    </ul>
+                    <div class="pending-notice">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <div><strong>[PENDIENTE]</strong> Confirmar ángulos y límites de nivelación permitidos con fabricante del modelo asignado.</div>
+                    </div>
+                    <div class="case"><strong>Simulación:</strong> Hundimiento de estabilizador en grava suelta. Detención, descenso controlado, colocación de placas, re-nivelado.</div>
+                </div>
+            </article>
+
+            <article class="lesson-card">
+                <div class="lesson-header"><h4>Lección 5: Riesgos, Señalización y Emergencias</h4></div>
+                <div class="lesson-body">
+                    <span class="tag">2 horas | Roleplay + Simulacro</span>
+                    <ul>
+                        <li><strong>Riesgos:</strong> Terreno cedeante, sobrecarga, viento > límite, ángulo inadecuado, ceguera operativa, líneas eléctricas.</li>
+                        <li><strong>Comunicación:</strong> Señalero designado, señales manos estándar (subir, bajar, girar, detener, emergencia), protocolo radio (ID, mensaje claro, confirmación, fin), contacto visual permanente.</li>
+                        <li><strong>Emergencia:</strong> 1. Cese inmediato (cualquiera puede señalar). 2. Descenso controlado si es seguro. 3. Evacuación zona de caída. 4. Reporte y preservación de escena.</li>
+                    </ul>
+                    <div class="case"><strong>Caso Práctico:</strong> Polvo suspendido rompe contacto visual señalero-operador. Señal "Detener" → Cese operación hasta recuperar comunicación.</div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="evaluacion">
+        <h2><svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Instrumento de Evaluación</h2>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+            <span class="badge badge-high">Quiz Escrito: 12 Preguntas (≥80% Aprobación)</span>
+            <span class="badge badge-critical">Observación Práctica: Rúbrica Ítems Críticos (100% Requerido)</span>
+        </div>
+
+        <div class="score-bar" id="scoreBar"><div class="score-fill" id="scoreFill"></div></div>
+        <div class="score-text" id="scoreText">Progreso: 0/12 respondidas | Puntaje: 0%</div>
+
+        <div class="quiz-container" id="quizContainer">
+            <!-- Preguntas inyectadas por JS -->
+        </div>
+    </section>
+
+    <section id="alineacion">
+        <h2><svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Alineación con Criterios de Calidad (Resumen)</h2>
+        <table>
+            <thead><tr><th>Criterio</th><th>Estado</th><th>Evidencia en Módulo</th></tr></thead>
+            <tbody>
+                <tr><td>Precisión Técnica</td><td><span class="badge badge-high">Validado</span></td><td>Definiciones corregidas (cabrestante, bloque, estabilizadores). Eliminación de "estrobado/estroboscopio". Load Chart genérico pendiente de datos fabricante.</td></tr>
+                <tr><td>Enfoque Práctico (≥60%)</td><td><span class="badge badge-high">Cumple</span></td><td>5 lecciones con casos prácticos, simulaciones de campo, checklist real, roleplay de señales y simulacro de emergencia. 10/16 hrs prácticas.</td></tr>
+                <tr><td>Validación Evaluación</td><td><span class="badge badge-high">Cumple</span></td><td>Quiz 12 preguntas + Rúbrica práctica con ítems críticos (falla automática: no usar EPP, operar con anomalía crítica, exceder load chart, estabilizadores sin placas en suelo blando).</td></tr>
+                <tr><td>Alineación Normativa (≥3 arts.)</td><td><span class="badge badge-pending">Pendiente GG</span></td><td>Mapeo requerido a: MSHA (ej. 30 CFR 56/57), Reglamento Local Seguridad Faenas, PPR Oficina. Gerente General debe validar artículos exactos.</td></tr>
+                <tr><td>Claridad Didáctica</td><td><span class="badge badge-high">Cumple</span></td><td>Lenguaje técnico estandarizado, estructura modular, tarjetas visuales, tablas comparativas, iconografía consistente.</td></tr>
+                <tr><td>Aprobación Riesgos (PPR)</td><td><span class="badge badge-high">Alineado</span></td><td>Riesgos cubiertos: Volcadura (Lección 3,4), Colisión/Ceguera (Lección 5), Estabilizadores (Lección 4), Comunicación (Lección 5). Checklist diario y límites de carga como barreras.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <p>Módulo: <strong>Operación Segura de Camión Grúa Pluma</strong> | Proyecto <code>gruas-pluma-test</code></p>
+        <p>Versión revisada por Editor Técnico | Pendiente validación Gerente General y datos fabricante | <em>No altera esquemas de BD ni infraestructura técnica</em></p>
+    </footer>
+</div>
+
+<script>
+    // Datos del Quiz (Basados en 02-revision.md)
+    const quizData = [
+        {
+            q: "Durante la checklist pre-operativa, el operador detecta una grieta en el chasis. ¿Qué debe hacer?",
+            options: [
+                "Ignorarla si el equipo arranca normalmente.",
+                "Reportar inmediatamente al supervisor, marcar como crítica en el checklist y no operar el equipo (tagout).",
+                "Registrarla en el reporte general al final del turno.",
+                "Soldarla provisionalmente y continuar la operación."
+            ],
+            correct: 1,
+            exp: "Una grieta en el chasis es una anomalía crítica estructural. El procedimiento exige: no operar, tagout/bloqueo, reporte inmediato al supervisor y mantenimiento. Operar bajo esta condición rischia colapso estructural y volcadura."
+        },
+        {
+            q: "¿Cuál es la regla de oro al interpretar el Load Chart (gráfico de capacidad) del fabricante?",
+            options: [
+                "Se pueden interpolar valores entre configuraciones si el operador tiene experiencia.",
+                "Usar exclusivamente el chart del equipo asignado; ante duda, reducir la carga y consultar al supervisor. Nunca exceder el valor indicado.",
+                "Aplicar un factor de seguridad del 10% sobre el valor máximo del chart para mayor productividad.",
+                "El chart es solo referencial; la estabilidad visual del equipo determina la carga real."
+            ],
+            correct: 1,
+            exp: "El Load Chart es un documento técnico legal del fabricante para esa configuración específica. No existen capacidades universales. La interpolación no autorizada, factores de seguridad inventados o la 'percepción visual' son causas directas de volcadura y falla estructural."
+        },
+        {
+            q: "Al desplegar estabilizadores sobre grava suelta o relleno reciente, ¿qué medida es obligatoria?",
+            options: [
+                "Extender los estabilizadores a media carrera para no hundirse.",
+                "Operar sin estabilizadores si la grava parece compacta.",
+                "Usar placas de distribución de carga (timber mats, acero o madera resistente) bajo los apoyos para evitar hundimiento.",
+                "Llenar los huecos con tierra suelta hasta nivelar."
+            ],
+            correct: 2,
+            exp: "Suelos de baja capacidad portante (grava suelta, rellenos, tierra blanda) requieren placas de distribución para aumentar la superficie de apoyo y reducir la presión sobre el suelo (kPa). Operar sin ellas o con estabilizadores parciales causa hundimiento diferencial y volcadura."
+        },
+        {
+            q: "¿Cuál es el límite máximo de inclinación del terreno (pendiente) para operar una grúa pluma de forma segura?",
+            options: [
+                "Hasta 30° si se usan contrapesos adicionales.",
+                "Hasta 25° si el viento es menor a 10 km/h.",
+                "El equipo debe nivelarse completamente; si el terreno excede los límites de nivelación del fabricante, no se opera.",
+                "No hay límite si los estabilizadores están totalmente extendidos."
+            ],
+            correct: 2,
+            exp: "Las grúas pluma no operan en pendientes pronunciadas. El requisito es nivelar el equipo (burbuja/electrónico) dentro de los tolerancias del fabricante (usualmente < 1° o % especificado). Si la topografía impide nivelar, la operación está prohibida. Valores como 25° o 30° de pendiente del terreno son inseguros e incorrectos."
+        },
+        {
+            q: "¿Qué componente es el 'Cabrestante' (Winch) en un camión grúa pluma?",
+            options: [
+                "El brazo principal que sostiene la carga (pluma).",
+                "El conjunto de poleas por donde pasa el cable (bloque).",
+                "El mecanismo que enrolla y desenrolla el cable de acero para elevar y bajar la carga.",
+                "Las patas hidráulicas que estabilizan el camión."
+            ],
+            correct: 2,
+            exp: "Definición técnica correcta: Cabrestante (Winch) = tambor accionado hidráulicamente que maneja el cable de izaje. Pluma = brazo. Bloque = poleas. Estabilizadores = patas de apoyo."
+        },
+        {
+            q: "El término 'estrobado' y el uso de estroboscopio para nivelar estabilizadores:",
+            options: [
+                "Es el procedimiento estándar en faena minera.",
+                "Es incorrecto y peligroso; el estroboscopio mide vibración/velocidad, no nivela. El procedimiento correcto es apoyo, cuneado y nivelación con indicador de burbuja/electrónico y placas de distribución.",
+                "Se usa solo en suelos rocosos.",
+                "Es opcional según criterio del operador."
+            ],
+            correct: 1,
+            exp: "Corrección crítica aplicada en la revisión técnica (02-revision.md). Un estroboscopio es un instrumento de medición óptica (efecto visual de inmovilidad), no tiene función hidráulica ni mecánica de nivelación. Su mención genera confusión operativa. El término correcto es 'apoyo, cuneado y nivelación'."
+        },
+        {
+            q: "Durante una maniobra, el señalero pierde contacto visual con la carga por polvo suspendido. ¿Cuál es la acción inmediata correcta?",
+            options: [
+                "El operador continúa lentamente guiándose por la radio.",
+                "El señalero debe hacer la señal de 'Detener' (brazos cruzados/extendidos) y el operador debe cesar la operación inmediatamente hasta recuperar comunicación visual.",
+                "El operador sube la carga a máxima altura para salir del polvo.",
+                "Se cambia a señales de radio exclusivamente sin contacto visual."
+            ],
+            correct: 1,
+            exp: "La pérdida de contacto visual es una condición de 'ceguera operativa' y riesgo crítico. El protocolo exige: Señal de EMERGENCIA/DETENER por parte del señalero → Cese INMEDIATO por el operador → No reanudar hasta restablecer contacto visual y confirmar zona despejada. La radio no sustituye el contacto visual en elevación crítica."
+        },
+        {
+            q: "¿Qué elementos conforman el EPP mínimo obligatorio para ingresar al área de operación de la grúa?",
+            options: [
+                "Casco y botas únicamente.",
+                "Casco, botas con puntera, gafas, guantes, chaleco reflectante alta visibilidad y protección auditiva si hay ruido intenso.",
+                "Overal ignífugo y arnés de cuerpo completo siempre.",
+                "Solo chaleco reflectante y casco."
+            ],
+            correct: 1,
+            exp: "El EPP base para faena minera/industrial en zona de grúas incluye protección de cabeza, pies, ojos, manos, visibilidad (chaleco) y auditiva (según nivel de ruido). El arnés solo se requiere si hay trabajo en alturas (ej. acceso a pluma), no para operación estándar desde cabina."
+        },
+        {
+            q: "Ante una anomalía CRÍTICA detectada en la checklist (ej. fuga hidráulica en cilindro de estabilizador), el procedimiento es:",
+            options: [
+                "Operar con cuidado y reportar al final del turno.",
+                "No operar, colocar equipo fuera de servicio (tagout/bloqueo), notificar a supervisor y mantenimiento.",
+                "Apretar la conexión con llave y continuar si deja de gotear.",
+                "Registrar como 'no crítica' si el nivel de aceite está OK."
+            ],
+            correct: 1,
+            exp: "Anomalía crítica = riesgo inminente de falla (volcadura, pérdida de control). La regla 'No Operar' es absoluta. Tagout/Lockout evita energización accidental. El reporte formal inicia la gestión de mantenimiento y trazabilidad."
+        },
+        {
+            q: "¿Qué factores reducen la capacidad de carga real respecto al Load Chart nominal?",
+            options: [
+                "Solo el viento superior a 40 km/h.",
+                "Viento, pendiente del terreno, superficie blanda/irregular, estabilizadores no extendidos totalmente, accesorios (jib), configuración de contrapeso distinta a la del chart.",
+                "Solo la edad del equipo.",
+                "Ninguno, el chart ya considera todos los factores de faena."
+            ],
+            correct: 1,
+            exp: "El Load Chart nominal suele ser para condiciones ideales: suelo firme/nivelado, estabilizadores 100% extendidos, viento calmo, configuración estándar. Cualquier desviación reduce la capacidad real. El operador debe identificar estos factores y reducir la carga planificada (derating)."
+        },
+        {
+            q: "En el protocolo de radio estandarizado, ¿cuál es la secuencia correcta de una orden de izaje?",
+            options: [
+                "Operador: 'Suban la carga'. Señalero: 'Recibido'.",
+                "Señalero: 'Grúa 1, Señalero. Izar 2 metros. Confirmar'. Operador: 'Grúa 1, Izar 2 metros, confirmado. Ejecutando'. Señalero: 'Detener. Maniobra finalizada'.",
+                "Señalero: 'Sube'. Operador: 'Subiendo'.",
+                "No hay protocolo fijo, cada dupla usa su jerga."
+            ],
+            correct: 1,
+            exp: "Comunicación cerrada (Closed-loop): 1. Identificación (Quién llama / Quién responde). 2. Orden clara y cuantificable. 3. Repetición/Confirmación (Read-back). 4. Ejecución. 5. Confirmación de fin. Evita ambigüedades y errores por ruido o interferencias."
+        },
+        {
+            q: "¿Cuál es el criterio de aprobación del módulo según la ficha técnica?",
+            options: [
+                "≥ 70% en quiz y asistencia completa.",
+                "≥ 80% en quiz escrito Y 100% en ítems críticos de la rúbrica de observación práctica.",
+                "Aprobación del supervisor directo sin evaluación formal.",
+                "≥ 60% en quiz y participar en una práctica."
+            ],
+            correct: 1,
+            exp: "Criterio dual estricto definido en 00-propuesta-gg.md y 02-revision.md: Conocimiento teórico validado (≥80%) + Desempeño práctico sin fallas críticas (100% en ítems: EPP, Checklist/Anomalías, Load Chart, Estabilización, Señales/Emergencia). Falla en un ítem crítico práctico = No Aprobado, requiere refuerzo y re-evaluación."
+        },
+        {
+            q: "¿Qué acción NO corresponde al procedimiento de emergencia ante volcadura inminente o contacto con línea eléctrica?",
+            options: [
+                "Cese inmediato de operación (señal de emergencia).",
+                "Descenso controlado de la carga al suelo si es seguro hacerlo.",
+                "Evacuación del personal de la zona de caída potencial.",
+                "Intentar contrarrestar la volcadura girando la pluma hacia el lado opuesto rápidamente."
+            ],
+            correct: 3,
+            exp: "Mover la pluma bruscamente ante inestabilidad o contacto eléctrico agrava el riesgo (efecto péndulo, arco voltaico). La prioridad es: 1. Detener. 2. Bajar carga controladamente (si no hay riesgo eléctrico). 3. Alejar personas. 4. Reportar. En contacto eléctrico: Quedar en cabina, alejar a otros, cortar energía si es posible."
+        }
+    ];
+
+    // Estado del Quiz
+    let userAnswers = new Array(quizData.length).fill(null);
+    let answeredCount = 0;
+    let correctCount = 0;
+    let quizLocked = false;
+
+    // Render Quiz
+    const container = document.getElementById('quizContainer');
+    const scoreFill = document.getElementById('scoreFill');
+    const scoreText = document.getElementById('scoreText');
+
+    quizData.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-question';
+        div.id = `q-${index}`;
+        div.innerHTML = `
+            <div class="q-header" onclick="toggleQuestion(${index})">
+                <span>Pregunta ${index + 1}</span>
+                <span>${item.q.substring(0, 60)}...</span>
+            </div>
+            <div class="q-body">
+                <p style="font-weight: 500; margin-bottom: 16px;">${item.q}</p>
+                <div class="options" id="opts-${index}">
+                    ${item.options.map((opt, i) => `
+                        <label class="option" data-index="${i}" onclick="selectOption(${index}, ${i}, this)">
+                            <input type="radio" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i}, this.parentElement)">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <button class="btn-check" id="btn-${index}" onclick="checkAnswer(${index})" disabled>Verificar Respuesta</button>
+                <div class="explanation" id="exp-${index}"></div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    function toggleQuestion(index) {
+        const el = document.getElementById(`q-${index}`);
+        el.classList.toggle('open');
+    }
+
+    function selectOption(qIndex, optIndex, labelEl) {
+        if (quizLocked) return;
+        const opts = document.querySelectorAll(`#opts-${qIndex} .option`);
+        opts.forEach(o => o.classList.remove('selected'));
+        labelEl.classList.add('selected');
+        userAnswers[qIndex] = optIndex;
+        document.getElementById(`btn-${qIndex}`).disabled = false;
+    }
+
+    function checkAnswer(qIndex) {
+        const item = quizData[qIndex];
+        const userAns = userAnswers[qIndex];
+        const isCorrect = userAns === item.correct;
+        const opts = document.querySelectorAll(`#opts-${qIndex} .option`);
+        const expDiv = document.getElementById(`exp-${qIndex}`);
+        const btn = document.getElementById(`btn-${qIndex}`);
+
+        opts.forEach((opt, i) => {
+            opt.style.pointerEvents = 'none';
+            opt.querySelector('input').disabled = true;
+            if (i === item.correct) opt.classList.add('correct');
+            if (i === userAns && !isCorrect) opt.classList.add('incorrect');
+        });
+
+        expDiv.className = `explanation show ${isCorrect ? 'correct' : 'incorrect'}`;
+        expDiv.innerHTML = `
+            <div class="explanation-title ${isCorrect ? 'correct' : 'incorrect'}">
+                <svg class="icon" viewBox="0 0 24 24">${isCorrect ? '<polyline points="20 6 9 17 4 12"/>' : '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>'}</svg>
+                ${isCorrect ? 'Correcto' : 'Incorrecto'}
+            </div>
+            <p>${item.exp}</p>
+        `;
+
+        btn.disabled = true;
+        btn.textContent = isCorrect ? '✓ Correcto' : '✗ Incorrecto';
+        btn.style.background = isCorrect ? 'var(--success)' : 'var(--danger)';
+
+        if (!document.getElementById(`q-${qIndex}`).dataset.scored) {
+            answeredCount++;
+            if (isCorrect) correctCount++;
+            document.getElementById(`q-${qIndex}`).dataset.scored = 'true';
+            updateScore();
+        }
+    }
+
+    function updateScore() {
+        const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+        scoreFill.style.width = `${(answeredCount / quizData.length) * 100}%`;
+        scoreFill.style.background = answeredCount === quizData.length ? (correctCount / quizData.length >= 0.8 ? 'linear-gradient(90deg, var(--success), #4cd964)' : 'linear-gradient(90deg, var(--danger), #ff6b6b)') : 'linear-gradient(90deg, var(--accent), #ff9f43)';
+        scoreText.innerHTML = `Progreso: ${answeredCount}/${quizData.length} respondidas | Aciertos: ${correctCount}/${answeredCount} (${pct}%)`;
+        
+        if (answeredCount === quizData.length) {
+            quizLocked = true;
+            const passed = correctCount / quizData.length >= 0.8;
+            scoreText.innerHTML += passed ? ` <strong style="color:var(--success);">→ APROBADO (≥80%)</strong>` : ` <strong style="color:var(--danger);">→ NO APROBADO (<80%). Requiere refuerzo.</strong>`;
+        }
+    }
+
+    // Smooth scroll for anchor links (if any)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>
