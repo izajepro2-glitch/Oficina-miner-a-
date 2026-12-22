@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#13202f">
+<meta name="description" content="Módulo de capacitación técnica en terreno: operación segura y eficiente del camion-pluma. Piloto Mina X y Mina Y.">
+<title>Operación Segura y Eficiente del Camion-Pluma · Piloto Mina X y Mina Y</title>
+<style>
+:root{
+  --bg:#eef1f5;
+  --surface:#ffffff;
+  --ink:#182230;
+  --muted:#5a6a7a;
+  --accent:#f5a524;
+  --accent-deep:#a05e03;
+  --accent-soft:#fdf0dc;
+  --accent-line:#f2ddb4;
+  --dark:#13202f;
+  --dark-2:#1d2f44;
+  --line:#dfe5ec;
+  --ok:#15803d;
+  --ok-bg:#eafaf0;
+  --ok-line:#bfe6cd;
+  --bad:#b91c1c;
+  --bad-bg:#fdeeee;
+  --bad-line:#f2c4c4;
+  --info:#1d4ed8;
+  --info-bg:#eef4ff;
+  --info-line:#c6d8f7;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section[id]{scroll-margin-top:82px}
+code{background:#eef2f7;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.9em;white-space:nowrap}
+
+/* ---------- Encabezado ---------- */
+.site-header{background:linear-gradient(165deg,var(--dark) 0%,var(--dark-2) 100%);color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 16px,#0c1521 16px 32px)}
+.header-grid{display:grid;gap:30px;padding-top:46px;padding-bottom:52px}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:700;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.65rem,4.6vw,2.55rem);line-height:1.15;font-weight:800;letter-spacing:-.015em}
+h1 .hl{color:var(--accent)}
+.subtitle{margin-top:12px;color:#c4d0de;font-size:1rem}
+.header-meta{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.header-meta li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:6px 13px;border-radius:999px;font-size:.84rem;color:#e7edf4}
+.exec{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-left:4px solid var(--accent);border-radius:var(--radius);padding:22px 24px;align-self:start}
+.exec h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:10px;font-weight:800}
+.exec p{color:#dbe4ee;font-size:.95rem}
+@media(min-width:880px){.header-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+
+/* ---------- Navegación ---------- */
+.topnav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(16,24,40,.06)}
+.nav-inner{display:flex;gap:4px;overflow-x:auto;padding:9px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:7px 14px;border-radius:999px;transition:background .15s,color .15s}
+.topnav a:hover{background:#eef2f7;color:var(--ink)}
+
+/* ---------- Secciones ---------- */
+.section{max-width:1000px;margin:0 auto;padding:54px 20px 0}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.section-kicker{flex:0 0 auto;font-size:.78rem;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border:1px solid var(--accent-line);padding:4px 11px;border-radius:9px;letter-spacing:.08em}
+.section-head h2{font-size:clamp(1.28rem,3vw,1.6rem);font-weight:800;line-height:1.25}
+.section-intro{color:var(--muted);margin-bottom:26px;font-size:.96rem;max-width:75ch}
+
+/* ---------- Ficha técnica ---------- */
+.fact-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.fact h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-deep);margin-bottom:5px;font-weight:800}
+.fact p{font-size:.94rem;color:#33414f}
+@media(min-width:680px){.fact-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:940px){.fact-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Objetivos ---------- */
+.obj-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:780px){.obj-grid{grid-template-columns:repeat(3,1fr)}}
+.obj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.obj-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--dark);color:var(--accent);font-weight:800;font-size:1rem;margin-bottom:14px}
+.obj h3{font-size:1.03rem;margin-bottom:6px;font-weight:800}
+.obj p{font-size:.93rem;color:#3a4756}
+.kpi{margin-top:16px}
+.kpi span{display:inline-block;background:var(--accent-soft);color:var(--accent-deep);font-weight:700;font-size:.8rem;padding:4px 11px;border-radius:999px;border:1px solid var(--accent-line)}
+
+/* ---------- Lecciones ---------- */
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden}
+.lesson-head{padding:20px 22px 16px;background:linear-gradient(180deg,#f6f9fc,#ffffff);border-bottom:1px solid var(--line)}
+.lesson-badge{background:var(--dark);color:var(--accent);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:8px}
+.lesson-head h3{font-size:1.18rem;font-weight:800;margin-top:12px}
+.lesson-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lesson-meta span{font-size:.8rem;color:#4c5b6b;background:#f2f5f9;border:1px solid var(--line);padding:3px 11px;border-radius:999px}
+.lesson-body{padding:20px 22px 24px}
+.block-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-deep);font-weight:800;margin:0 0 10px}
+.steps{padding-left:22px;display:grid;gap:9px;font-size:.95rem;color:#2c3a49}
+.steps li::marker{color:var(--accent-deep);font-weight:800}
+.case{margin-top:18px;background:#fff8ea;border:1px solid var(--accent-line);border-left:4px solid var(--accent);border-radius:11px;padding:16px 18px}
+.case-tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);border:1px solid var(--accent-line);padding:3px 9px;border-radius:7px;margin-bottom:8px}
+.case h4{font-size:1.02rem;margin-bottom:8px}
+.case p{font-size:.93rem;color:#3d4653;margin-bottom:8px}
+.case p:last-child{margin-bottom:0}
+.verify{margin-top:14px;background:var(--ok-bg);border:1px solid var(--ok-line);border-left:4px solid var(--ok);border-radius:11px;padding:13px 16px;font-size:.93rem;color:#1d3a29}
+.verify strong{color:var(--ok)}
+
+/* ---------- Evaluación ---------- */
+.scorebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--dark);color:#e8eef6;border-radius:var(--radius);padding:15px 20px;margin-bottom:22px;box-shadow:var(--shadow)}
+.scorebar .score-text{font-size:.95rem}
+.scorebar strong{color:var(--accent);font-size:1.05rem}
+.btn-reset{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;font:inherit;font-size:.88rem;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s}
+.btn-reset:hover{background:rgba(255,255,255,.14)}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+.quiz-q{display:flex;gap:13px;align-items:flex-start;margin-bottom:16px}
+.q-num{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--dark);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
+.q-text{font-weight:700;font-size:1.02rem;line-height:1.45;padding-top:3px}
+.options{display:grid;gap:10px}
+.option{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#f8fafc;border:1.5px solid var(--line);border-radius:12px;padding:12px 15px;font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;width:100%;transition:border-color .15s,background .15s}
+.option:hover:not(:disabled){border-color:var(--accent);background:#fffaf0}
+.option:disabled{cursor:default}
+.option-key{flex:0 0 auto;width:27px;height:27px;border-radius:8px;background:#e6ebf1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#41506b;margin-top:1px}
+.option.correct{background:var(--ok-bg);border-color:var(--ok)}
+.option.correct .option-key{background:var(--ok);color:#fff}
+.option.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.option.wrong .option-key{background:var(--bad);color:#fff}
+.feedback{display:none;margin-top:15px;border-radius:12px;padding:14px 17px;font-size:.94rem;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.feedback.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.fb-title{font-weight:800;margin-bottom:5px}
+.feedback.ok .fb-title{color:var(--ok)}
+.feedback.bad .fb-title{color:var(--bad)}
+.feedback p{color:#2c3a49}
+.final{display:none;border-radius:var(--radius);padding:18px 20px;font-size:.97rem;margin-bottom:20px;border:1px solid var(--line)}
+.final.show{display:block}
+.final.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.final.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.approval{background:var(--info-bg);border:1px solid var(--info-line);border-left:4px solid var(--info);border-radius:11px;padding:14px 17px;font-size:.94rem;color:#243b66}
+.approval strong{color:var(--info)}
+
+/* ---------- Notas ---------- */
+.notes-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:780px){.notes-grid{grid-template-columns:repeat(3,1fr)}}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.note h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-deep);margin-bottom:6px;font-weight:800}
+.note p{font-size:.93rem;color:#3a4756}
+
+/* ---------- Pie ---------- */
+footer{margin-top:64px;background:var(--dark);color:#9fb0c3;padding:0 20px 30px;text-align:center;font-size:.85rem;line-height:1.7}
+footer .hazard{margin-bottom:26px}
+footer strong{color:#e7edf4;font-weight:700}
+footer .wrap{padding-top:6px}
+
+@media print{
+  .topnav,.scorebar,.btn-reset{display:none!important}
+  body{background:#fff}
+  .lesson,.quiz,.obj,.fact,.note{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="wrap header-grid">
+    <div>
+      <p class="kicker">Módulo de capacitación técnica en terreno · Piloto Camion-Pluma</p>
+      <h1>Operación Segura y Eficiente del <span class="hl">Camion-Pluma</span></h1>
+      <p class="subtitle">Piloto de despliegue · Mina X y Mina Y · Mes 1 del piloto</p>
+      <ul class="header-meta">
+        <li>22 horas · 3 jornadas intensivas</li>
+        <li>20 conductores + supervisores de turno</li>
+        <li>5 lecciones en terreno</li>
+        <li>30 camion-plumas con telemetría</li>
+      </ul>
+    </div>
+    <aside class="exec">
+      <h2>Resumen ejecutivo</h2>
+      <p>Este módulo forma a los 20 conductores asignados al piloto y a los supervisores de turno de las Minas X e Y en la operación segura y eficiente del camion-pluma. Cinco lecciones en terreno —inspección pre-operacional, circulación en espacios confinados, estabilidad y sujeción de carga, conducción eficiente con telemetría y gestión de incidentes— están alineadas con los criterios de éxito del piloto: tasa de incidentes ≤ 0.5 por cada 100 km, reducción ≥ 8 % del consumo de combustible por km y satisfacción ≥ 80 %. La aprobación requiere 3/3 respuestas correctas en la evaluación de validación y las 5 verificaciones de terreno firmadas por el supervisor.</p>
+    </aside>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Secciones del módulo">
+  <div class="wrap nav-inner">
+    <a href="#ficha">Ficha técnica</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#lecciones">Lecciones en terreno</a>
+    <a href="#evaluacion">Evaluación</a>
+    <a href="#notas">Notas operativas</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- FICHA TÉCNICA -->
+  <section id="ficha" class="section">
+    <div class="section-head">
+      <span class="section-kicker">01</span>
+      <h2>Ficha técnica del módulo</h2>
+    </div>
+    <div class="fact-grid">
+      <div class="fact">
+        <h3>Público objetivo</h3>
+        <p>20 conductores asignados al piloto (Mina X y Mina Y) + supervisores de turno.</p>
+      </div>
+      <div class="fact">
+        <h3>Nivel de competencia</h3>
+        <p>Técnico intermedio / avanzado (capacitación práctica + análisis de datos).</p>
+      </div>
+      <div class="fact">
+        <h3>Carga horaria</h3>
+        <p>22 horas · 3 jornadas intensivas, durante el Mes 1 del piloto.</p>
+      </div>
+      <div class="fact">
+        <h3>Entornos de aprendizaje</h3>
+        <p>Patio de equipos, túnel/circuito señalizado, cargadero y ruta de prueba de 10 km en cada mina.</p>
+      </div>
+      <div class="fact">
+        <h3>Requisitos obligatorios</h3>
+        <p>Licencia de conducir interna vigente + examen médico ocupacional al día.</p>
+      </div>
+      <div class="fact">
+        <h3>Recursos necesarios</h3>
+        <p>Camion-pluma (1 por pareja), checklist plastificado, EPP completo, radios VHF, bitácora de telemetría, extintor de práctica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJETIVOS -->
+  <section id="objetivos" class="section">
+    <div class="section-head">
+      <span class="section-kicker">02</span>
+      <h2>Objetivos operativos (criterios de desempeño)</h2>
+    </div>
+    <p class="section-intro">Al finalizar el módulo, cada operador deberá demostrar competencia en:</p>
+    <div class="obj-grid">
+      <article class="obj">
+        <span class="obj-num">1</span>
+        <h3>Inspección pre-operacional</h3>
+        <p>Ejecutar el chequeo del vehículo y del EPP en máximo 15 minutos, sin omitir puntos críticos (frenos, dirección, fugas, luces, cinturón, extintor), validado en dos intentos consecutivos por el supervisor.</p>
+        <div class="kpi"><span>≤ 15 min · 0 omisiones críticas</span></div>
+      </article>
+      <article class="obj">
+        <span class="obj-num">2</span>
+        <h3>Conducción en entorno minero</h3>
+        <p>Circular por las rutas designadas de Mina X y Mina Y aplicando estrictamente las reglas de tránsito minero: prioridades, curvas ciegas, límites de velocidad y bermas.</p>
+        <div class="kpi"><span>Incidentes ≤ 0.5 / 100 km (primeros 3 meses)</span></div>
+      </article>
+      <article class="obj">
+        <span class="obj-num">3</span>
+        <h3>Eficiencia energética y telemetría</h3>
+        <p>Aplicar técnicas de conducción eficiente (ralentí máximo 2 minutos, velocidad constante, anticipación) y gestionar la lectura del panel de telemetría del vehículo.</p>
+        <div class="kpi"><span>Consumo de combustible −8 % por km</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- LECCIONES -->
+  <section id="lecciones" class="section">
+    <div class="section-head">
+      <span class="section-kicker">03</span>
+      <h2>Lecciones en terreno</h2>
+    </div>
+    <p class="section-intro">Cinco jornadas prácticas con procedimiento normativo, análisis de caso real de seguridad y verificación firmada por el supervisor.</p>
+
+    <!-- Lección 1 -->
+    <article class="lesson">
+      <header class="lesson-head">
+        <span class="lesson-badge">Lección 1</span>
+        <h3>«Antes de arrancar»: inspección pre-operacional y EPP</h3>
+        <div class="lesson-meta">
+          <span>⏱ 4 horas</span>
+          <span>📍 Patio de equipos (Mina X · réplica en Mina Y)</span>
+        </div>
+      </header>
+      <div class="lesson-body">
+        <p class="block-label">Procedimiento</p>
+        <ol class="steps">
+          <li><strong>Demostración técnica:</strong> recorrido perimetral del vehículo con los 10 puntos críticos: frenos, dirección, luces y bocina, retrovisores, neumáticos, fugas de fluidos, cinturón de seguridad, extintor (carga y vigencia), anclajes de carga y estado de la telemetría.</li>
+          <li><strong>Validación de EPP:</strong> casco con lamparilla (subterráneo), lentes de seguridad, respirador media máscara según zona, chaleco reflectante, botas con puntera, guantes y protección auditiva. <strong>Política: «Sin EPP completo, no hay entrega de llaves».</strong></li>
+          <li><strong>Práctica guiada:</strong> inspección por parejas con checklist plastificado (rol de inspector y rol de verificador).</li>
+          <li><strong>Evaluación:</strong> prueba cronometrada individual (≤ 15 min) con tolerancia cero a omisiones de puntos críticos.</li>
+        </ol>
+        <div class="case">
+          <span class="case-tag">Caso práctico de seguridad</span>
+          <h4>«La fuga invisible»</h4>
+          <p><strong>Escenario:</strong> un operador detecta una mancha de aceite hidráulico bajo el chasis al inicio del turno noche y decide reportarla al final del turno para no retrasar la producción.</p>
+          <p><strong>Pregunta al grupo:</strong> ¿cuál es el riesgo crítico si la fuga proviene del sistema de dirección asistida y falla a mitad del túnel?</p>
+          <p><strong>Conclusión guiada:</strong> el vehículo debe rotularse de inmediato como <strong>«FUERA DE SERVICIO»</strong>, reportarse por radio al supervisor y sustituirse por equipo de reemplazo. Operar un equipo con falla conocida es falta grave: puede anular la dirección o los frenos y el fluido es combustible en contacto con superficies calientes.</p>
+        </div>
+        <p class="verify"><strong>Verificación:</strong> checklist firmado por conductor y supervisor + prueba cronometrada aprobada en ≤ 15 minutos.</p>
+      </div>
+    </article>
+
+    <!-- Lección 2 -->
+    <article class="lesson">
+      <header class="lesson-head">
+        <span class="lesson-badge">Lección 2</span>
+        <h3>«Manejo en espacios confinados»: circulación en túneles y zonas restringidas</h3>
+        <div class="lesson-meta">
+          <span>⏱ 6 horas (1 h teoría · 5 h circuito)</span>
+          <span>📍 Túnel de acceso / circuito señalizado</span>
+        </div>
+      </header>
+      <div class="lesson-body">
+        <p class="block-label">Procedimiento</p>
+        <ol class="steps">
+          <li><strong>Jerarquía de prioridades:</strong> el vehículo menor cede el paso al mayor; todos ceden el paso a peatones y equipos de emergencia; límite de velocidad en túnel según reglamento interno.</li>
+          <li><strong>Protocolo de curvas ciegas y cruces:</strong> secuencia obligatoria: <strong>aviso por radio → reducción de velocidad → toque de bocina → mantenimiento del carril derecho</strong>.</li>
+          <li><strong>Circuito de maniobras:</strong> esquinas ciegas, cruces, puntos de encuentro y refugios, respetando la señalización vertical y horizontal de la mina.</li>
+          <li><strong>Prueba de reacción «peatón sorpresa»:</strong> un instructor con chaleco aparece en un cruce señalizado; el conductor debe realizar una detención total y segura.</li>
+        </ol>
+        <div class="case">
+          <span class="case-tag">Caso práctico de seguridad</span>
+          <h4>«El encuentro en la curva»</h4>
+          <p><strong>Escenario:</strong> un camion-pluma y un camión de acarreo colisionan en una curva sin visibilidad; ninguno avisó por radio.</p>
+          <p><strong>Pregunta al grupo:</strong> ¿quién es el responsable según el protocolo?</p>
+          <p><strong>Conclusión guiada:</strong> responsabilidad compartida: el protocolo de comunicación y velocidad existía y no se aplicó. El evento se registra como <strong>cuasi-accidente (near miss)</strong> reportable, fundamental para prevenir accidentes fatales.</p>
+        </div>
+        <p class="verify"><strong>Verificación:</strong> evaluación en circuito con lista de cotejo y <strong>cero errores críticos</strong> (no detenerse ante el peatón, invadir el carril contrario o exceder velocidad = reentrenamiento obligatorio).</p>
+      </div>
+    </article>
+
+    <!-- Lección 3 -->
+    <article class="lesson">
+      <header class="lesson-head">
+        <span class="lesson-badge">Lección 3</span>
+        <h3>«Carga bien asegurada»: estabilidad, peso y sujeción</h3>
+        <div class="lesson-meta">
+          <span>⏱ 4 horas</span>
+          <span>📍 Cargadero / zona de acopio (Mina Y)</span>
+        </div>
+      </header>
+      <div class="lesson-body">
+        <p class="block-label">Procedimiento</p>
+        <ol class="steps">
+          <li><strong>Límites operativos:</strong> revisar capacidad de carga máxima, distribución de pesos y altura máxima permitida para el ingreso a túneles.</li>
+          <li><strong>Técnicas de sujeción:</strong> inspección y uso de correas, cadenas y eslingas en buen estado; identificación de elementos dañados (cortes, desgaste).</li>
+          <li><strong>Dinámica de estabilidad:</strong> análisis del centro de gravedad en rampas y bermas; riesgo de vuelco por carga mal distribuida.</li>
+          <li><strong>Ejercicio de carga real:</strong> cargar mineral o residuos, asegurar, recorrer el circuito con rampa y verificar que nada se desplazó.</li>
+        </ol>
+        <div class="case">
+          <span class="case-tag">Caso práctico de seguridad y EPP</span>
+          <h4>«El riesgo del tramo corto»</h4>
+          <p><strong>Escenario:</strong> un conductor transporta residuos metálicos sin amarrar «porque era un tramo corto». En la rampa, la carga se desplaza y el vehículo casi vuelca.</p>
+          <p><strong>Pregunta al grupo:</strong> ¿qué se omitió en la cadena de seguridad y qué EPP era crítico durante la carga (guantes, casco, lentes)? ¿Por qué nadie debe ubicarse bajo la tolva o pluma elevada?</p>
+          <p><strong>Conclusión guiada:</strong> no existen «tramos cortos» en minería: toda carga debe estar asegurada. Se enfatiza la prohibición de ubicarse bajo la tolva o pluma elevada durante la operación.</p>
+        </div>
+        <p class="verify"><strong>Verificación:</strong> la carga asegurada por el alumno completa la ruta de prueba sin desplazamiento, con checklist de sujeción firmado.</p>
+      </div>
+    </article>
+
+    <!-- Lección 4 -->
+    <article class="lesson">
+      <header class="lesson-head">
+        <span class="lesson-badge">Lección 4</span>
+        <h3>«Conducir ahorrando»: conducción eficiente y gestión de telemetría</h3>
+        <div class="lesson-meta">
+          <span>⏱ 4 horas (1 h aula · 3 h ruta)</span>
+          <span>📍 Ruta de prueba de 10 km</span>
+        </div>
+      </header>
+      <div class="lesson-body">
+        <p class="block-label">Procedimiento</p>
+        <ol class="steps">
+          <li><strong>Interpretación de datos:</strong> lectura del panel de telemetría: consumo instantáneo, consumo promedio, horas de ralentí y emisiones estimadas (CO<sub>2</sub>, NO<sub>x</sub>, partículas).</li>
+          <li><strong>Técnicas de eco-conducción:</strong> arranque progresivo, velocidad constante, anticipación, frenado con motor y <strong>ralentí máximo 2 minutos</strong>.</li>
+          <li><strong>Prueba comparativa:</strong> Recorrido A (conducción habitual) vs. Recorrido B (conducción eficiente); comparación de ambos registros de telemetría en tiempo real.</li>
+          <li><strong>Registro:</strong> llenado de la bitácora diaria de combustible y emisiones del piloto.</li>
+        </ol>
+        <div class="case">
+          <span class="case-tag">Caso práctico de seguridad</span>
+          <h4>«El peligro del ralentí»</h4>
+          <p><strong>Escenario:</strong> un operador espera 40 minutos en la fila del cargadero con el motor encendido, dentro del túnel.</p>
+          <p><strong>Pregunta al grupo:</strong> además del combustible desperdiciado, ¿qué riesgo sanitario y ambiental genera esta práctica en subterráneo?</p>
+          <p><strong>Conclusión guiada:</strong> el ralentí prolongado en subterránea satura la ventilación con CO y NO<sub>x</sub>. Apagar el motor en esperas largas es, a la vez, ahorro operativo y seguridad colectiva.</p>
+        </div>
+        <p class="verify"><strong>Verificación:</strong> mejora ≥ 10 % en el consumo del ejercicio comparativo (meta del ejercicio, no del piloto) + lectura correcta del panel.</p>
+      </div>
+    </article>
+
+    <!-- Lección 5 -->
+    <article class="lesson">
+      <header class="lesson-head">
+        <span class="lesson-badge">Lección 5</span>
+        <h3>«Cuando algo pasa»: gestión de incidentes y emergencias</h3>
+        <div class="lesson-meta">
+          <span>⏱ 4 horas</span>
+          <span>📍 Aula de mina + simulacro en patio</span>
+        </div>
+      </header>
+      <div class="lesson-body">
+        <p class="block-label">Procedimiento</p>
+        <ol class="steps">
+          <li><strong>Taxonomía de eventos:</strong> diferenciación clara entre incidente menor, cuasi-accidente y accidente.</li>
+          <li><strong>Protocolo de reporte:</strong> formato corto, registro fotográfico y telemetría como respaldo del relato. <strong>Plazo máximo: 24 horas.</strong></li>
+          <li><strong>Métrica de seguridad:</strong> cálculo práctico de la tasa del piloto: <code>Tasa = (incidentes ÷ km recorridos) × 100</code>. Meta: ≤ 0.5.</li>
+          <li><strong>Simulacro de emergencia:</strong> choque leve contra baranda → asegurar la zona → chequeo de EPP → aviso por radio → reporte formal.</li>
+          <li><strong>Respuesta a incendios:</strong> uso práctico del extintor y evacuación hacia los puntos de reunión.</li>
+        </ol>
+        <div class="case">
+          <span class="case-tag">Caso práctico de seguridad</span>
+          <h4>«El silencio operativo»</h4>
+          <p><strong>Escenario:</strong> un conductor roza una baranda al retroceder y no lo reporta porque «no pasó nada».</p>
+          <p><strong>Pregunta al grupo:</strong> si todos actuaran así, ¿qué le ocurre a la tasa de incidentes del piloto? Ejemplo numérico: 30 incidentes no reportados en 5,000 km = tasa real de <code>(30 ÷ 5,000) × 100 = 0.6</code> → el piloto <strong>falla el criterio de seguridad</strong>.</p>
+          <p><strong>Conclusión guiada:</strong> reportar es proteger la continuidad del proyecto y el trabajo de todos.</p>
+        </div>
+        <p class="verify"><strong>Verificación:</strong> reporte del simulacro completo en ≤ 24 h + cálculo correcto de la tasa en dos ejercicios.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- EVALUACIÓN -->
+  <section id="evaluacion" class="section">
+    <div class="section-head">
+      <span class="section-kicker">04</span>
+      <h2>Evaluación interactiva de validación técnica</h2>
+    </div>
+    <p class="section-intro">Selecciona una opción en cada pregunta: verás de inmediato si es correcta, la respuesta esperada resaltada y su justificación. Criterio de aprobación: 3/3.</p>
+
+    <div class="scorebar">
+      <p class="score-text">Aciertos: <strong id="score-now">0</strong> · Respondidas: <strong id="score-done">0</strong> de 3</p>
+      <button class="btn-reset" id="quiz-reset" type="button">Reiniciar evaluación</button>
+    </div>
+
+    <!-- Pregunta 1 -->
+    <article class="quiz" data-correct="b">
+      <div class="quiz-q">
+        <span class="q-num">1</span>
+        <p class="q-text">Durante la inspección pre-operacional, detectas una fuga hidráulica bajo el chasis. ¿Cuál es la acción inmediata correcta?</p>
+      </div>
+      <div class="options">
+        <button class="option" type="button" data-key="a"><span class="option-key">a</span> Anotarla en la bitácora y avisar al finalizar el turno.</button>
+        <button class="option" type="button" data-key="b"><span class="option-key">b</span> Rotular el vehículo como «FUERA DE SERVICIO», informar al supervisor por radio y solicitar equipo de reemplazo.</button>
+        <button class="option" type="button" data-key="c"><span class="option-key">c</span> Intentar sellar la fuga con medios improvisados para no perder el turno.</button>
+        <button class="option" type="button" data-key="d"><span class="option-key">d</span> Operar el vehículo a baja velocidad y monitorear la fuga en cada parada.</button>
+      </div>
+      <div class="feedback" role="status" aria-live="polite">
+        <p class="fb-title"></p>
+        <p>Una falla hidráulica puede anular la dirección o los frenos asistidos dentro del túnel, y el fluido en contacto con superficies calientes es riesgo de incendio. El protocolo es rotular y reportar de inmediato: conducir con una falla conocida es falta grave.</p>
+      </div>
+    </article>
+
+    <!-- Pregunta 2 -->
+    <article class="quiz" data-correct="c">
+      <div class="quiz-q">
+        <span class="q-num">2</span>
+        <p class="q-text">Al aproximarte a una curva ciega en el túnel de acceso, el protocolo obligatorio es:</p>
+      </div>
+      <div class="options">
+        <button class="option" type="button" data-key="a"><span class="option-key">a</span> Acelerar para reducir el tiempo de exposición en la curva.</button>
+        <button class="option" type="button" data-key="b"><span class="option-key">b</span> Apagar las luces para evitar el deslumbramiento del vehículo opuesto.</button>
+        <button class="option" type="button" data-key="c"><span class="option-key">c</span> Avisar por radio, reducir velocidad, tocar bocina y mantener el carril derecho, cediendo el paso según la regla interna.</button>
+        <button class="option" type="button" data-key="d"><span class="option-key">d</span> Detenerse completamente y esperar a que el otro vehículo anuncie su posición.</button>
+      </div>
+      <div class="feedback" role="status" aria-live="polite">
+        <p class="fb-title"></p>
+        <p>En curvas ciegas la visibilidad es nula y la mayoría de las colisiones en subterráneo ocurren en cruces y curvas. La combinación de comunicación por radio, velocidad reducida, bocina y posición a la derecha es la única barrera efectiva contra el encuentro sorpresivo.</p>
+      </div>
+    </article>
+
+    <!-- Pregunta 3 -->
+    <article class="quiz" data-correct="a">
+      <div class="quiz-q">
+        <span class="q-num">3</span>
+        <p class="q-text">En el primer mes del piloto, la flota recorrió 8,000 km y se reportaron 30 incidentes menores. ¿Se cumple la meta de seguridad (≤ 0.5 incidentes por cada 100 km)?</p>
+      </div>
+      <div class="options">
+        <button class="option" type="button" data-key="a"><span class="option-key">a</span> Sí: la tasa es (30 ÷ 8,000) × 100 = 0.375, valor inferior al límite de 0.5.</button>
+        <button class="option" type="button" data-key="b"><span class="option-key">b</span> No: la tasa es 3.75, superando ampliamente la meta.</button>
+        <button class="option" type="button" data-key="c"><span class="option-key">c</span> No es posible calcularla sin conocer el número de conductores.</button>
+        <button class="option" type="button" data-key="d"><span class="option-key">d</span> No aplica: la meta solo se evalúa al finalizar los 6 meses.</button>
+      </div>
+      <div class="feedback" role="status" aria-live="polite">
+        <p class="fb-title"></p>
+        <p>La tasa se calcula dividiendo los incidentes entre los kilómetros recorridos y multiplicando por 100: 0.375 por cada 100 km, por debajo del máximo de 0.5. La meta aplica a los primeros 3 meses —por eso se controla mes a mes— y solo es confiable si todos los incidentes se reportan.</p>
+      </div>
+    </article>
+
+    <div class="final" id="quiz-final">
+      <p id="quiz-final-msg"></p>
+    </div>
+
+    <p class="approval"><strong>Criterio de aprobación del módulo:</strong> 3/3 respuestas correctas en esta evaluación + las 5 verificaciones de terreno firmadas por el supervisor.</p>
+  </section>
+
+  <!-- NOTAS -->
+  <section id="notas" class="section">
+    <div class="section-head">
+      <span class="section-kicker">05</span>
+      <h2>Notas de implementación operativa</h2>
+    </div>
+    <div class="notes-grid">
+      <div class="note">
+        <h3>Escalabilidad de la capacitación</h3>
+        <p>Módulo obligatorio para los 20 conductores iniciales. Cualquier operador nuevo asignado a los 30 camion-plumas deberá cursarlo y aprobarlo <strong>antes de recibir las llaves</strong>, cerrando la brecha entre los 20 capacitados del Mes 1 y los 60 potenciales del alcance.</p>
+      </div>
+      <div class="note">
+        <h3>Naturaleza del documento</h3>
+        <p>Material estrictamente pedagógico. No modifica configuraciones de telemetría, bases de datos ni normativas laborales preexistentes; los datos del panel se utilizan en modo lectura.</p>
+      </div>
+      <div class="note">
+        <h3>Cierre de calidad</h3>
+        <p>Al finalizar el Día 3 se aplica la encuesta de satisfacción (meta ≥ 80 %), cuyo resultado alimenta directamente el <strong>Criterio de Éxito 5</strong> del proyecto piloto.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><strong>Oficina de Capacitación y Evaluación Técnica — Minería e Industria</strong></p>
+    <p>Proyecto Camion-Pluma · Piloto Mina X y Mina Y · Documento pedagógico · Mes 1</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz'));
+  var scoreNow = document.getElementById('score-now');
+  var scoreDone = document.getElementById('score-done');
+  var finalBox = document.getElementById('quiz-final');
+  var finalMsg = document.getElementById('quiz-final-msg');
+  var resetBtn = document.getElementById('quiz-reset');
+
+  function refresh(){
+    var done = 0, right = 0;
+    quizzes.forEach(function(q){
+      if(q.classList.contains('answered')){ done++; }
+      if(q.classList.contains('right')){ right++; }
+    });
+    scoreNow.textContent = right;
+    scoreDone.textContent = done;
+    if(done === quizzes.length){
+      finalBox.classList.add('show');
+      if(right === quizzes.length){
+        finalBox.classList.add('ok');
+        finalMsg.innerHTML = '<strong>3/3 respuestas correctas: evaluación aprobada.</strong> Recuerda que la aprobación del módulo también requiere las 5 verificaciones de terreno firmadas por el supervisor.';
+      } else {
+        finalBox.classList.add('bad');
+        finalMsg.innerHTML = '<strong>' + right + '/3 respuestas correctas.</strong> Revisa las explicaciones, repasa las lecciones y reinicia la evaluación: el criterio de aprobación exige 3/3.';
+      }
+    }
+  }
+
+  quizzes.forEach(function(q){
+    var correct = q.getAttribute('data-correct');
+    var options = Array.prototype.slice.call(q.querySelectorAll('.option'));
+    var feedback = q.querySelector('.feedback');
+    var fbTitle = feedback.querySelector('.fb-title');
+    options.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(q.classList.contains('answered')){ return; }
+        q.classList.add('answered');
+        var key = btn.getAttribute('data-key');
+        var isRight = key === correct;
+        q.classList.add(isRight ? 'right' : 'wrong');
+        options.forEach(function(o){
+          o.disabled = true;
+          if(o.getAttribute('data-key') === correct){ o.classList.add('correct'); }
+        });
+        if(!isRight){ btn.classList.add('wrong'); }
+        feedback.classList.add('show', isRight ? 'ok' : 'bad');
+        fbTitle.textContent = isRight
+          ? '✔ Respuesta correcta.'
+          : '✘ Respuesta incorrecta. La correcta es la opción ' + correct + ').';
+        refresh();
+      });
+    });
+  });
+
+  resetBtn.addEventListener('click', function(){
+    quizzes.forEach(function(q){
+      q.classList.remove('answered','right','wrong');
+      q.querySelectorAll('.option').forEach(function(o){
+        o.disabled = false;
+        o.classList.remove('correct','wrong');
+      });
+      var fb = q.querySelector('.feedback');
+      fb.classList.remove('show','ok','bad');
+    });
+    finalBox.classList.remove('show','ok','bad');
+    refresh();
+  });
+
+  refresh();
+})();
+</script>
+
+</body>
+</html>
