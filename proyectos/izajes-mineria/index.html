@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Módulo de capacitación y evaluación de competencias para izajes seguros en minería: verificación previa, centro de gravedad, delimitación, línea de fuego, condiciones de detención y evaluación interactiva.">
+<title>Izajes Seguros en Minería — Módulo de Capacitación v1.0</title>
+<style>
+  :root{
+    --bg:#f2f4f7;
+    --surface:#ffffff;
+    --ink:#1c2733;
+    --muted:#5b6b7c;
+    --navy:#14212e;
+    --navy-2:#23405a;
+    --accent:#f7a600;
+    --accent-dark:#c98a00;
+    --success:#1e8e5a;
+    --danger:#c62f2f;
+    --border:#dde3ea;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .hazard{height:10px;background:repeating-linear-gradient(45deg,var(--accent) 0 14px,var(--navy) 14px 28px)}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:linear-gradient(160deg,#14212e 0%,#1d3040 60%,#23405a 100%);
+    color:#fff;padding:2.6rem 0 2.3rem;
+  }
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;color:var(--accent);font-weight:800}
+  .hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.15;letter-spacing:-.5px;margin-top:.4rem}
+  .hero .sub{color:#b9c8d8;font-size:1rem;margin-top:.35rem;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);padding:.28rem .75rem;border-radius:999px;font-size:.78rem;color:#e6edf5}
+  .summary{margin-top:1.3rem;max-width:72ch;color:#dbe4ee;font-size:.97rem}
+  .summary strong{color:#ffd670}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.7rem}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:.9rem 1rem}
+  .stat b{display:block;font-size:1.45rem;color:var(--accent);line-height:1.2}
+  .stat span{font-size:.78rem;color:#c6d3e0}
+
+  /* ---------- NAV ---------- */
+  .topnav{position:sticky;top:0;z-index:50;background:#0f1a26;border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .topnav .wrap{display:flex;gap:.2rem;white-space:nowrap}
+  .topnav a{color:#c9d5e2;text-decoration:none;font-size:.85rem;font-weight:700;padding:.85rem .95rem;display:inline-block;border-bottom:3px solid transparent}
+  .topnav a:hover{color:#fff;border-bottom-color:var(--accent)}
+
+  /* ---------- SECCIONES ---------- */
+  section{padding:2.6rem 0;scroll-margin-top:64px}
+  section:nth-of-type(even){background:var(--bg)}
+  section:nth-of-type(odd){background:#e9edf2}
+  .over{color:var(--accent-dark);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.74rem}
+  .sec-head h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:.25rem 0 .45rem;letter-spacing:-.3px}
+  .sec-head p{color:var(--muted);max-width:78ch;font-size:.95rem}
+
+  /* ---------- ALERTA / PRINCIPIO ---------- */
+  .alert{background:#fff8e6;border:1px solid #f0d9a6;border-left:6px solid var(--accent);border-radius:12px;padding:1.1rem 1.25rem;margin-top:1.4rem}
+  .alert h3{font-size:.98rem;color:#8a5a00;display:flex;gap:.5rem;align-items:center}
+  .alert p{font-size:.92rem;color:#5f4a1e;margin-top:.4rem}
+  .alert ul{margin:.5rem 0 0 1.2rem;font-size:.9rem;color:#5f4a1e}
+  .principle{margin-top:1rem;background:var(--navy);color:#fff;border-radius:12px;padding:1rem 1.25rem;display:flex;gap:.8rem;align-items:flex-start;font-size:.97rem}
+  .principle .p-ico{font-size:1.3rem;line-height:1}
+  .principle strong{color:var(--accent)}
+
+  /* ---------- ALCANCE ---------- */
+  .scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.4rem}
+  .scope-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  .scope-card h3{font-size:.95rem;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+  .scope-card.yes h3{color:var(--success)}
+  .scope-card.no h3{color:var(--danger)}
+  .scope-card ul{list-style:none;display:grid;gap:.45rem}
+  .scope-card li{font-size:.88rem;color:var(--muted);padding-left:1.4rem;position:relative}
+  .scope-card.yes li::before{content:"✔";position:absolute;left:0;color:var(--success);font-weight:800}
+  .scope-card.no li::before{content:"✘";position:absolute;left:0;color:var(--danger);font-weight:800}
+
+  /* ---------- OBJETIVOS ---------- */
+  .obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.4rem}
+  .obj{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;box-shadow:0 1px 3px rgba(16,24,40,.05);border-top:4px solid var(--accent)}
+  .obj .num{font-size:.75rem;font-weight:800;color:var(--accent-dark);letter-spacing:.1em}
+  .obj h3{font-size:1rem;margin:.35rem 0 .5rem}
+  .obj p{font-size:.9rem;color:var(--muted)}
+
+  /* ---------- LECCIONES ---------- */
+  details.lesson{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-top:1rem;box-shadow:0 1px 3px rgba(16,24,40,.05);overflow:hidden}
+  details.lesson summary{display:flex;align-items:center;gap:.85rem;padding:1rem 1.15rem;cursor:pointer;list-style:none;user-select:none}
+  details.lesson summary::-webkit-details-marker{display:none}
+  .l-badge{flex-shrink:0;background:#eef2f7;color:#3c4c5e;border:1px solid var(--border);font-size:.68rem;font-weight:800;padding:.32rem .6rem;border-radius:8px;text-transform:uppercase;letter-spacing:.05em;text-align:center}
+  .l-badge.opt{background:#f3ecfb;color:#5b3d9e;border-color:#ddd0f0}
+  .l-title{font-weight:700;font-size:.96rem;flex:1;min-width:0}
+  .chev{flex-shrink:0;color:var(--muted);transition:transform .25s;font-size:.8rem}
+  details[open] .chev{transform:rotate(180deg)}
+  details[open] summary{border-bottom:1px solid var(--border);background:#fafbfd}
+  .l-body{padding:1.15rem 1.15rem 1.35rem}
+  .l-body h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-dark);margin:1.1rem 0 .5rem}
+  .l-body h4:first-child{margin-top:0}
+  .scenario{background:#f6f8fb;border-left:4px solid var(--accent);padding:.7rem .95rem;border-radius:0 8px 8px 0;font-size:.92rem}
+  ol.tasks{margin-left:1.25rem;display:grid;gap:.5rem;font-size:.92rem}
+  ol.tasks li::marker{color:var(--accent-dark);font-weight:800}
+  ol.tasks strong{color:var(--ink)}
+  .epp{display:flex;flex-wrap:wrap;gap:.45rem}
+  .epp span{background:#eaf1ff;color:#274b8f;border:1px solid #c9d9f5;font-size:.8rem;padding:.3rem .7rem;border-radius:999px}
+  .contraste{background:#eefaf3;border-left:4px solid var(--success);padding:.7rem .95rem;border-radius:0 8px 8px 0;font-size:.87rem;color:#2c5c44;margin-top:1rem}
+  .reject-action{background:#fdeeee;border-left:4px solid var(--danger);padding:.7rem .95rem;border-radius:0 8px 8px 0;font-size:.88rem;color:#7c2222;margin-top:1rem}
+
+  /* ---------- TABLAS ---------- */
+  .tbl-wrap{overflow-x:auto;margin-top:.7rem;border:1px solid var(--border);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:540px;background:#fff}
+  th{background:var(--navy);color:#fff;text-align:left;padding:.65rem .8rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+  td{padding:.6rem .8rem;border-top:1px solid var(--border);vertical-align:top}
+  tbody tr:nth-child(even){background:#f8fafc}
+  td strong{color:var(--ink)}
+
+  /* ---------- EVALUACIÓN ---------- */
+  .quiz-meta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.1rem;margin-top:1.3rem;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  #score-line{font-weight:800;font-size:.95rem}
+  #quiz-reset{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:.55rem 1.05rem;font-weight:700;font-size:.84rem;cursor:pointer;font-family:inherit}
+  #quiz-reset:hover{background:var(--navy-2)}
+  .q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin-top:1.1rem;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  .q-head{display:flex;gap:.7rem;align-items:flex-start}
+  .q-tag{background:var(--accent);color:#14212e;font-weight:800;font-size:.68rem;padding:.32rem .6rem;border-radius:8px;text-transform:uppercase;flex-shrink:0;letter-spacing:.04em}
+  .q-text{font-weight:700;font-size:.96rem}
+  .opts{margin-top:.95rem;display:grid;gap:.6rem}
+  .opt{display:flex;gap:.75rem;text-align:left;width:100%;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:.8rem .9rem;cursor:pointer;font-size:.92rem;font-family:inherit;line-height:1.5;transition:border-color .15s,background .15s;color:var(--ink)}
+  .opt:hover{border-color:var(--accent);background:#fffdf5}
+  .opt .letter{flex-shrink:0;width:1.65rem;height:1.65rem;border-radius:50%;background:#eef2f7;color:#3c4c5e;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+  .q.answered .opt{cursor:default}
+  .q.answered .opt:hover{background:#fff}
+  .opt.is-correct{border-color:var(--success);background:#ecf8f1}
+  .opt.is-correct .letter{background:var(--success);color:#fff}
+  .opt.is-wrong{border-color:var(--danger);background:#fdeeee}
+  .opt.is-wrong .letter{background:var(--danger);color:#fff}
+  .opt.is-reveal{border-color:var(--success);box-shadow:0 0 0 2px rgba(30,142,90,.25)}
+  .explain{display:none;margin-top:.95rem;border-radius:10px;padding:.85rem 1rem;font-size:.89rem;background:#f4f7fa;border-left:4px solid var(--accent-dark)}
+  .explain strong.ok{color:var(--success)}
+  .q.answered .explain{display:block}
+  .verdict{display:none;margin-top:1.2rem;border-radius:12px;padding:1rem 1.2rem;font-weight:700;font-size:.98rem}
+  .verdict.show{display:block}
+  .verdict.ok{background:#ecf8f1;border:1.5px solid var(--success);color:#1c6b45}
+  .verdict.bad{background:#fdeeee;border:1.5px solid var(--danger);color:#8f2323}
+
+  /* ---------- APROBACIÓN ---------- */
+  .retrain{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+  .retrain span{background:#fff8e6;border:1px solid #f0d9a6;color:#8a5a00;font-size:.82rem;padding:.4rem .8rem;border-radius:999px;font-weight:600}
+  .docs{margin-top:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+  .doc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  .doc h4{font-size:.9rem;display:flex;gap:.5rem;align-items:center;margin-bottom:.35rem}
+  .doc p{font-size:.85rem;color:var(--muted)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0f1a26;color:#9fb0c3;padding:1.8rem 0 2.2rem;font-size:.82rem}
+  footer p{max-width:85ch;margin-top:.5rem}
+  footer strong{color:#dbe4ee}
+
+  @media (max-width:600px){
+    section{padding:2rem 0}
+    .l-title{font-size:.9rem}
+    .l-body{padding:1rem}
+    .q{padding:1rem}
+  }
+  @media print{
+    .topnav,#quiz-reset{display:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Oficina de Capacitación y Evaluación Técnica Minera</p>
+    <h1>Izajes Seguros en Minería</h1>
+    <p class="sub">Módulo de capacitación y evaluación de competencias · Pre-operativo</p>
+    <div class="chips">
+      <span class="chip">Proyecto: izajes-mineria</span>
+      <span class="chip">Versión 1.0</span>
+      <span class="chip">Nivel: Operativo Técnico (Intermedio)</span>
+      <span class="chip">Subterránea y Tajo Abierto</span>
+    </div>
+    <p class="summary">
+      <strong>Resumen ejecutivo:</strong> este módulo dota a operadores de camión pluma, grúa torre, riggers, señaleros y personal de apoyo de las competencias para <strong>planificar, ejecutar y detener de forma segura cualquier izaje</strong>. El participante verifica la carga y sus accesorios, delimita la zona de peligro con línea de fuego dinámica, se comunica por señales y radio, y ejercita la Autoridad de Paro ante viento, terreno inestable o interferencias. Toda decisión se contrasta con la <strong>Hoja de Parámetros de Sitio</strong> firmada por Ingeniería / Prevención de Riesgos: la autoridad técnica escrita prevalece sobre cualquier orden verbal o presión productiva.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>Objetivos operativos</span></div>
+      <div class="stat"><b>5</b><span>Lecciones en terreno (1 opcional)</span></div>
+      <div class="stat"><b>3/3</b><span>Aciertos exigidos en la evaluación</span></div>
+      <div class="stat"><b>12 meses</b><span>Vigencia de la Tarjeta de Autorización</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="#requisito">Requisito previo</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#lecciones">Lecciones en terreno</a>
+    <a href="#evaluacion">Evaluación interactiva</a>
+    <a href="#aprobacion">Aprobación y habilitación</a>
+  </div>
+</nav>
+
+<!-- ================= REQUISITO PREVIO ================= -->
+<section id="requisito">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="over">Antes de cada sesión</p>
+      <h2>Requisito previo obligatorio</h2>
+      <p>Los valores numéricos exactos (SWL/WLL por equipo, ángulos máximos de eslingado, velocidades de viento límite, radios de giro, capacidades de estrobos) <strong>no están definidos en este módulo</strong>. Se completan en terreno, en un documento firmado con autoridad técnica.</p>
+    </div>
+
+    <div class="alert">
+      <h3>⚠️ Hoja de Parámetros de Sitio — condición de inicio</h3>
+      <p>Antes de cada sesión, la <strong>Hoja de Parámetros de Sitio</strong> debe estar completada y firmada por el <strong>Ingeniero de Planificación / Prevención de Riesgos</strong> de la faena. Como mínimo debe contener:</p>
+      <ul>
+        <li>SWL/WLL por modelo de equipo y configuración de pluma.</li>
+        <li>Ángulos máximos de eslingado y longitudes de eslingas.</li>
+        <li>Velocidad máxima de viento (sostenido y rachas, en m/s).</li>
+        <li>Radios de giro y capacidades de estrobos por tipo.</li>
+        <li>Límite de hundimiento de terreno y criterios de rechazo de accesorios.</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Si la hoja no está disponible, la sesión se suspende</strong> y se programa re-entrenamiento inmediato. El código QR de la Tarjeta de Autorización debe enlazar a la hoja vigente.</p>
+    </div>
+
+    <div class="principle">
+      <span class="p-ico">📜</span>
+      <p><strong>Principio rector:</strong> la autoridad técnica escrita (Hoja de Parámetros de Sitio) <strong>prevalece sobre órdenes verbales de superiores o presión operativa</strong>. Todo parámetro numérico se contrasta con dicho documento vigente; no se permiten aproximaciones ni «decisiones de jefe de turno».</p>
+    </div>
+
+    <div class="scope">
+      <div class="scope-card yes">
+        <h3>✔ El módulo SÍ incluye</h3>
+        <ul>
+          <li>Verificación física previa: checklist de carga, eslingas/estrobos, puntos de anclaje.</li>
+          <li>Determinación del Centro de Gravedad real y eslingas de 4 patas con longitudes desiguales o tacos niveladores.</li>
+          <li>Delimitación de zona de peligro (radio 1,5 × giro/balanceo), señalero único y señales ISO/ASME.</li>
+          <li>Línea de fuego dinámica: proyección de la carga + 2 m de margen.</li>
+          <li>Condiciones de detención: anemómetro vs. hoja, hundimiento de terreno, interferencias, falla de comunicación.</li>
+          <li>Inspección de accesorios con criterios de rechazo (&gt; 5 % alargamiento, &gt; 10 % corte, &lt; 15 % apertura).</li>
+          <li>Evaluación teórica de 3 preguntas (100 % de aciertos) + desempeño práctico observado.</li>
+        </ul>
+      </div>
+      <div class="scope-card no">
+        <h3>✘ Fuera de alcance</h3>
+        <ul>
+          <li>Valores numéricos exactos: se completan en la Hoja de Parámetros de Sitio firmada.</li>
+          <li>Decisiones de ingeniería de diseño (cargas críticas &gt; 50 T o izaje tándem sin Plan de Izaje escrito firmado).</li>
+          <li>Operación de equipos en faena productiva: el módulo es pre-operativo, no autoriza producción.</li>
+          <li>Reparación o modificación de accesorios en campo: la única acción válida es el rechazo físico y la inutilización.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBJETIVOS ================= -->
+<section id="objetivos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="over">Competencias</p>
+      <h2>Objetivos operativos</h2>
+      <p>Al finalizar el módulo, el participante será capaz de:</p>
+    </div>
+    <div class="obj-grid">
+      <div class="obj">
+        <p class="num">OBJETIVO 01 · 🔍</p>
+        <h3>Ejecutar la verificación previa obligatoria</h3>
+        <p>Checklist físico de la carga, eslingas/estrobos, puntos de anclaje y centro de gravedad <strong>antes de tensionar el gancho</strong>, discriminando elementos rechazables por desgaste, deformación o falta de identificación, y contrastando cada valor con la Hoja de Parámetros de Sitio.</p>
+      </div>
+      <div class="obj">
+        <p class="num">OBJETIVO 02 · 🚧</p>
+        <h3>Aplicar el protocolo de delimitación y comunicación</h3>
+        <p>Señales manuales estandarizadas y radio VHF en canal dedicado para establecer la <strong>Zona Prohibida</strong> y la <strong>Línea de Fuego</strong>, garantizando que cero personas queden expuestas bajo carga suspendida o en trayectoria de balanceo.</p>
+      </div>
+      <div class="obj">
+        <p class="num">OBJETIVO 03 · ✋</p>
+        <h3>Decidir la DETENCIÓN del izaje (Autoridad de Paro)</h3>
+        <p>Ante condiciones dinámicas cambiantes —viento sobre el límite, terreno inestable o hundimiento, interferencias con otras faenas o falla de comunicación— <strong>sin esperar orden superior</strong>. El paro es inmediato e incondicional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LECCIONES ================= -->
+<section id="lecciones">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="over">Casos prácticos</p>
+      <h2>Lecciones en terreno</h2>
+      <p>Cada lección sigue la estructura <strong>Escenario → Tarea práctica → EPP crítico</strong>. Las Lecciones 1 y 2 son obligatorias y observadas por el Instructor/Prevencionista; la Lección 5 es opcional y requiere Plan de Izaje escrito firmado. Toca cada tarjeta para desplegar su contenido.</p>
+    </div>
+
+    <!-- LECCIÓN 1 -->
+    <details class="lesson" open>
+      <summary>
+        <span class="l-badge">Lección 1<br>Tajo Abierto</span>
+        <span class="l-title">«La Carga No Miente»: Inspección Física y Centro de Gravedad</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="l-body">
+        <h4>Escenario</h4>
+        <p class="scenario">Izaje de estructura metálica (skid de bombeo) con camión pluma 30T. La carga tiene puntos de izaje marcados, pero <strong>uno presenta grieta en soldadura</strong> y el centro de gravedad (CG) visual no coincide con el centro geométrico.</p>
+        <h4>Tareas prácticas</h4>
+        <ol class="tasks">
+          <li><strong>Rechazo por criterio:</strong> operador y rigger identifican la grieta (fisura en zona de tensión) y rechazan el punto de anclaje <em>antes</em> de colocar el eslabón. Tolerancia a fisuras: cero.</li>
+          <li><strong>Determinación del CG real:</strong> con cinta métrica y plomada, estimar el CG real frente a los puntos de izaje y calcular la excentricidad.</li>
+          <li><strong>Configuración de eslingas:</strong> seleccionar eslingas de 4 patas (grado 8/10) con longitudes desiguales o tacos niveladores para nivelar la carga.</li>
+          <li><strong>Verificación «mano a mano»:</strong> rigger y operador confirman visualmente que la carga queda nivelada a 30 cm del suelo (izaje de prueba) antes de subir a altura.</li>
+        </ol>
+        <div class="contraste"><strong>Contraste con la Hoja de Parámetros:</strong> los cálculos (ángulos, longitudes) y el criterio de rechazo se validan contra la hoja firmada. El módulo describe el procedimiento, no los valores específicos.</div>
+        <h4>EPP crítico</h4>
+        <div class="epp"><span>🧤 Guantes anti-corte</span><span>⛑️ Casco con barbiquejo</span><span>🥾 Botas punta de acero</span></div>
+      </div>
+    </details>
+
+    <!-- LECCIÓN 2 -->
+    <details class="lesson">
+      <summary>
+        <span class="l-badge">Lección 2<br>Subterránea</span>
+        <span class="l-title">«Zona Cero»: Delimitación, Línea de Fuego y Señalero Único</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="l-body">
+        <h4>Escenario</h4>
+        <p class="scenario">Izaje de tubería HDPE de 300 m con grúa torre/winch en chimenea (raise). Espacio confinado, múltiples frentes de trabajo cercanos y ruido alto (jumbo perforando a 50 m).</p>
+        <h4>Tareas prácticas</h4>
+        <ol class="tasks">
+          <li><strong>Cinta de peligro (rojo/blanco):</strong> delimitar un radio de acción = 1,5 × radio de giro de la pluma / radio de balanceo de la carga. <strong>Nadie cruza la cinta.</strong></li>
+          <li><strong>Señalero único designado:</strong> chaleco naranja fluorescente + bastón luminoso o linterna direccional. Solo él habla por radio (canal VHF dedicado) o da señales manuales (estándar ISO/ASME).</li>
+          <li><strong>Línea de fuego dinámica:</strong> marcar en el piso la proyección de la carga + 2 m de margen por balanceo pendular. Simular «balanceo inducido» (empuje lateral controlado) para visualizar la zona real de riesgo.</li>
+          <li><strong>Paro inmediato:</strong> practicar la orden <strong>«PARO – PARO – PARO»</strong> por radio y señal manual (brazos cruzados sobre la cabeza). Todo el equipo inmoviliza controles en &lt; 2 segundos.</li>
+        </ol>
+        <div class="contraste"><strong>Contraste con la Hoja de Parámetros:</strong> la designación del señalero y el canal de radio se registran en la hoja; los radios de delimitación se ajustan al equipo y al terreno verificados en sitio.</div>
+        <h4>EPP crítico</h4>
+        <div class="epp"><span>👂 Protección auditiva (tapones + orejeras)</span><span>🔦 Linterna frontal (manos libres)</span><span>😷 Protección respiratoria (si hay polvo de sílice)</span></div>
+      </div>
+    </details>
+
+    <!-- LECCIÓN 3 -->
+    <details class="lesson">
+      <summary>
+        <span class="l-badge">Lección 3<br>Tajo Abierto</span>
+        <span class="l-title">«Condiciones de No-Izaje»: Viento, Terreno e Interferencias</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="l-body">
+        <h4>Escenario</h4>
+        <p class="scenario">Camión pluma 50T izando malla de protección (vela) para talud. Viento racheado, terreno de relleno compactado (riesgo de asentamiento diferencial) y paso de camiones de acarreo (CAEX) en ruta adyacente. Se desarrolla como <strong>mesa de decisión / roleplay</strong>.</p>
+        <h4>Tareas prácticas</h4>
+        <ol class="tasks">
+          <li><strong>Lectura de anemómetro portátil:</strong> el operador lee el valor sostenido y la racha máxima, y los compara con el límite exacto de la Hoja de Parámetros de Sitio. No se permiten aproximaciones.</li>
+          <li><strong>Inspección de terreno:</strong> hundimiento &gt; 5 cm en 5 min en cualquier pata/estabilizador = <strong>NO IZAJE</strong>. Usar platones y distribución de carga.</li>
+          <li><strong>Gestión de interferencias:</strong> coordinar con Control de Tráfico/Despacho; «ventana de izaje» confirmada por radio con el Jefe de Turno; bloqueo físico de la ruta (conos + banderillero) durante la maniobra.</li>
+          <li><strong>Decisión final:</strong> si <em>una sola</em> condición falla (viento &gt; límite O terreno inestable O ruta no bloqueada) → <strong>izaje cancelado o postergado</strong>, con registro del motivo técnico en bitácora.</li>
+        </ol>
+        <h4>Condiciones de detención (paro seguro)</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Condición</th><th>Criterio de detención</th><th>Acción requerida</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Viento</strong></td><td>Lectura del anemómetro &gt; límite de la Hoja de Parámetros (ej.: 12 m/s sostenido / 15 m/s racha)</td><td>Paro inmediato, bajar la carga, retraer la pluma, registrar en bitácora</td></tr>
+              <tr><td><strong>Terreno</strong></td><td>Hundimiento &gt; 5 cm en 5 min en cualquier pata/estabilizador</td><td>Paro; reestablecer la base (platones, distribución de carga)</td></tr>
+              <tr><td><strong>Interferencias</strong></td><td>Ruta no bloqueada o personal/equipos en la trayectoria</td><td>Paro; coordinar con Control de Tráfico/Despacho; bloqueo físico (conos, banderillero)</td></tr>
+              <tr><td><strong>Comunicación</strong></td><td>Señalero ausente o paro no ejecutado en &lt; 2 s</td><td>Paro; verificar los medios de comunicación antes de reanudar</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>EPP crítico</h4>
+        <div class="epp"><span>🦺 Chaleco alta visibilidad Clase 3 (tráfico CAEX)</span><span>🧢 Ropa UV (espera prolongada)</span><span>🌬️ Anemómetro de mano (herramienta de trabajo, no sustituye EPP)</span></div>
+      </div>
+    </details>
+
+    <!-- LECCIÓN 4 -->
+    <details class="lesson">
+      <summary>
+        <span class="l-badge">Lección 4<br>Taller / Acopio</span>
+        <span class="l-title">«El Eslabón Débil»: Inspección de Accesorios</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="l-body">
+        <h4>Escenario</h4>
+        <p class="scenario">Recepción de material para un izaje crítico del día siguiente. Lote mixto: eslingas de cadena grado 8, estrobos de poliéster (redondos/planos), grilletes de tornillo/perno y ganchos con pestillo. Estaciones de inspección rotativas, 10 min c/u.</p>
+        <h4>Estaciones y criterios de rechazo</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Estación</th><th>Accesorio</th><th>Criterios de rechazo / verificación</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>Cadena grado 8/10</td><td>Alargamiento &gt; 5 % del paso, grietas en eslabones, deformación de ganchos de extremo, etiqueta/marca SWL legible</td></tr>
+              <tr><td><strong>B</strong></td><td>Poliéster (redondos/planos)</td><td>Cortes transversales &gt; 10 % del ancho, quemaduras/derretimiento (contacto con soldadura), degradación UV (polvo/deshilachado), etiqueta de color/longitud legible</td></tr>
+              <tr><td><strong>C</strong></td><td>Grilletes / ganchos</td><td>Rosca completa, perno original (no bulón ni alambre), abertura de boca &lt; 15 % de la original, pestillo funcional (cierra solo), marcaje WLL/grado visible</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reject-action"><strong>Acción ante elemento rechazado:</strong> corte físico e inutilización inmediata → registro en «Formato Baja de Accesorios» → reposición desde bodega certificada. <strong>Prohibido reparar o modificar accesorios en campo.</strong></div>
+        <div class="contraste"><strong>Contraste con la Hoja de Parámetros:</strong> cada accesorio se contrasta con los valores de rechazo de la hoja firmada. El umbral general (&gt; 5 % alargamiento, &gt; 10 % corte) es innegociable y la observación física con lupa (≥ 3×) es obligatoria en terreno.</div>
+        <h4>EPP crítico</h4>
+        <div class="epp"><span>🧤 Guantes de nitrilo</span><span>🔍 Lupa de aumento 3×–5×</span><span>💡 Iluminación de taller ≥ 500 lux</span></div>
+      </div>
+    </details>
+
+    <!-- LECCIÓN 5 -->
+    <details class="lesson">
+      <summary>
+        <span class="l-badge opt">Lección 5<br>Opcional</span>
+        <span class="l-title">«Izaje Tándem / Múltiples Grúas»: Planificación Escrita</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="l-body">
+        <h4>Escenario</h4>
+        <p class="scenario">Izaje de transformador de 40 T (largo 6 m) con 2 camiones pluma de 30 T c/u. <strong>Solo si la faena lo requiere y existe un Plan de Izaje escrito firmado.</strong> No es eje central del módulo base.</p>
+        <h4>Tareas prácticas</h4>
+        <ol class="tasks">
+          <li><strong>Revisar el Plan de Izaje:</strong> croquis con radios, ángulos de pluma, % de carga por grúa (ej. 60/40 por CG descentrado) y secuencia: tensionar → nivelar → trasladar → bajar.</li>
+          <li><strong>Reunión previa (toolbox específico):</strong> leer el plan en voz alta, definir el «Comandante de Izaje» (única voz de mando) y las señales de emergencia específicas para tándem.</li>
+          <li><strong>Simulación en seco (sin carga):</strong> sincronizar telescopio, rotación y levantamiento; verificar que los radios de giro no interfieran entre sí.</li>
+        </ol>
+        <h4>EPP crítico</h4>
+        <div class="epp"><span>📻 Radio VHF intrínsecamente seguro (si hay atmósfera explosiva)</span><span>🧗 Arnés de doble cabo (trabajo en borde de carga/camión)</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= EVALUACIÓN ================= -->
+<section id="evaluacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="over">Validación de competencias</p>
+      <h2>Evaluación interactiva</h2>
+      <p>Marca la alternativa correcta. Se exige <strong>100 % de aciertos (3/3)</strong> para la habilitación. Cada respuesta incluye su justificación técnica operativa, basada únicamente en la lógica del módulo.</p>
+    </div>
+
+    <div class="quiz-meta">
+      <span id="score-line" aria-live="polite">Respondidas: 0/3 · Aciertos: 0/3</span>
+      <button id="quiz-reset" type="button">↺ Reiniciar evaluación</button>
+    </div>
+
+    <!-- PREGUNTA 1 -->
+    <article class="q" data-q="1">
+      <div class="q-head">
+        <span class="q-tag">Pregunta 1 · Verificación previa</span>
+        <p class="q-text">Durante la inspección visual de una eslinga de poliéster (estropo redondo) antes de un izaje, detectas que la funda exterior presenta cortes transversales que afectan aproximadamente el 15 % del ancho de la cinta, pero el alma interna (núcleo) se ve intacta al tacto. ¿Cuál es la acción correcta?</p>
+      </div>
+      <div class="opts">
+        <button class="opt" type="button"><span class="letter">A</span><span>Usarla igual, ya que el alma interna soporta la carga y la funda solo protege de la abrasión.</span></button>
+        <button class="opt" type="button" data-correct="1"><span class="letter">B</span><span>Rechazarla e inutilizarla inmediatamente (cortar el ojo/etiqueta). Un corte &gt; 10 % del ancho en la funda indica daño estructural en las fibras de carga subyacentes, aunque no se vean.</span></button>
+        <button class="opt" type="button"><span class="letter">C</span><span>Aplicar cinta de alta resistencia sobre el corte como refuerzo temporal y usarla solo para cargas livianas (&lt; 50 % SWL).</span></button>
+      </div>
+      <div class="explain"><strong class="ok">Correcta: B.</strong> La funda <em>es</em> parte estructural en estrobos redondos (protege y comparte carga). Los criterios de rechazo del módulo, alineados a ASME B30.9 / EN 1492, establecen rechazo por corte o desgaste &gt; 10 % del ancho. «No se ve daño» no equivale a «no hay daño». La reparación casera (C) está terminantemente prohibida.</div>
+    </article>
+
+    <!-- PREGUNTA 2 -->
+    <article class="q" data-q="2">
+      <div class="q-head">
+        <span class="q-tag">Pregunta 2 · Línea de fuego y autoridad de paro</span>
+        <p class="q-text">Actúas como Señalero en un izaje subterráneo. La carga (malla de acero) comienza a girar lentamente por torsión del cable, acercándose a un operador que está <em>fuera</em> de la cinta de delimitación pero <em>dentro</em> de la trayectoria proyectada del giro (línea de fuego dinámica). El operador de la grúa no ha detectado el giro. ¿Cuál es tu primera acción?</p>
+      </div>
+      <div class="opts">
+        <button class="opt" type="button"><span class="letter">A</span><span>Correr hacia el operador en riesgo y empujarlo fuera de la zona gritando «¡Cuidado!».</span></button>
+        <button class="opt" type="button"><span class="letter">B</span><span>Dar la señal de «BAJAR LENTAMENTE» para intentar posar la carga y detener el giro.</span></button>
+        <button class="opt" type="button" data-correct="1"><span class="letter">C</span><span>Activar «PARO – PARO – PARO» (radio y señal manual: brazos cruzados sobre la cabeza) inmediatamente. La prioridad es detener la energía del movimiento; la carga no debe moverse mientras haya personal en línea de fuego.</span></button>
+      </div>
+      <div class="explain"><strong class="ok">Correcta: C.</strong> La Autoridad de Paro es inmediata e incondicional. La opción A expone al señalero (riesgo de golpe o atrapamiento). La opción B mantiene la carga en movimiento y el riesgo persiste. El paro detiene la fuente de energía; luego se reubica al personal y se reevalúa.</div>
+    </article>
+
+    <!-- PREGUNTA 3 -->
+    <article class="q" data-q="3">
+      <div class="q-head">
+        <span class="q-tag">Pregunta 3 · Condiciones ambientales y terreno</span>
+        <p class="q-text">Operas un camión pluma 40T en tajo abierto. El anemómetro de mano marca 14 m/s sostenidos con rachas de 18 m/s. La Hoja de Parámetros de Sitio para este equipo establece: «Viento máximo operativo: 12 m/s sostenido / 15 m/s racha». El Jefe de Turno te presiona por radio: «El viento es de lado, no afecta la pluma, termina el izaje que nos atrasamos». ¿Cuál es tu decisión operativa?</p>
+      </div>
+      <div class="opts">
+        <button class="opt" type="button"><span class="letter">A</span><span>Continuar el izaje reduciendo la velocidad de la pluma, ya que el viento es lateral y el Jefe de Turno lo autorizó.</span></button>
+        <button class="opt" type="button" data-correct="1"><span class="letter">B</span><span>Detener el izaje (paro seguro), bajar la carga a suelo, retraer la pluma y asegurar el equipo. Registrar en bitácora: «Izaje suspendido por viento &gt; parámetros de sitio (14 m/s &gt; 12 m/s límite)». La autoridad técnica del parámetro escrito prevalece sobre la orden operativa verbal.</span></button>
+        <button class="opt" type="button"><span class="letter">C</span><span>Consultar al Ingeniero de Planificación (disponible en 30 min) manteniendo la carga suspendida a 2 m de altura a la espera de su criterio.</span></button>
+      </div>
+      <div class="explain"><strong class="ok">Correcta: B.</strong> Los parámetros de sitio son la <em>ley operativa</em> del izaje: superarlos invalida la planificación de seguridad. La presión operativa no anula los límites físicos de estabilidad (volcamiento). Mantener la carga suspendida (C) aumenta el riesgo ante una racha. La decisión de paro es del operador/rigger en terreno.</div>
+    </article>
+
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= APROBACIÓN ================= -->
+<section id="aprobacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="over">Habilitación</p>
+      <h2>Criterios de aprobación y seguimiento</h2>
+      <p>La habilitación exige, sin excepción, el cumplimiento de todos los componentes siguientes:</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Componente</th><th>Criterio de aprobación</th><th>Si no se cumple</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Evaluación teórica</strong></td><td>3/3 aciertos, cada respuesta con justificación técnica operativa</td><td>No se otorga tarjeta; se programa re-entrenamiento inmediato</td></tr>
+          <tr><td><strong>Práctica Lección 1</strong></td><td>Rechazo correcto de puntos de izaje, cálculo de excentricidad del CG, eslingas de 4 patas, EPP completo</td><td>Suspensión del participante en izajes hasta nueva capacitación</td></tr>
+          <tr><td><strong>Práctica Lección 2</strong></td><td>Delimitación 1,5 × radio de giro, señalero único designado, «PARO – PARO – PARO» en &lt; 2 s</td><td>Suspensión del participante en izajes hasta nueva capacitación</td></tr>
+          <tr><td><strong>Lección 3 (mesa de decisión)</strong></td><td>Paro seguro justificado: la autoridad técnica escrita prevalece sobre la orden verbal</td><td>Se registra como falta grave en el registro de competencias</td></tr>
+          <tr><td><strong>Documentación</strong></td><td>Acta de Capacitación firmada + Tarjeta de Autorización con código QR a la Hoja de Parámetros vigente</td><td>Sin firma no hay habilitación legal/operativa en faena</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 style="margin-top:1.6rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-dark)">Re-entrenamiento obligatorio</h4>
+    <div class="retrain">
+      <span>📅 Anual (renovación de tarjeta)</span>
+      <span>⚠️ Inmediato ante incidente o quasi-miss en izaje</span>
+      <span>🚛 Cambio de equipo o tipo de carga</span>
+      <span>📝 Modificación de parámetros de sitio</span>
+      <span>🔎 Brechas detectadas en la evaluación práctica</span>
+    </div>
+
+    <div class="docs">
+      <div class="doc">
+        <h4>📄 Acta de Capacitación y Habilitación Izajes</h4>
+        <p>Firma del participante, del instructor y del representante de la faena. Sin las tres firmas no existe habilitación.</p>
+      </div>
+      <div class="doc">
+        <h4>🪪 Tarjeta de Autorización Izajes</h4>
+        <p>Vigencia de 12 meses, con código QR que enlaza a la Hoja de Parámetros de Sitio vigente del equipo y la configuración autorizados.</p>
+      </div>
+      <div class="doc">
+        <h4>🗂️ Registro de Competencias</h4>
+        <p>Ingreso de resultados teóricos y prácticos, con control de vigencia y disparadores de re-entrenamiento documentados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+<footer>
+  <div class="wrap">
+    <p><strong>izajes-mineria · Módulo «Izajes Seguros en Minería» v1.0</strong> — Documento técnico interno de la Oficina de Capacitación y Evaluación Técnica Minera.</p>
+    <p>Los valores numéricos (SWL/WLL, límites de viento, ángulos de eslingado, radios de giro, capacidades de estrobos) se completan exclusivamente en la <strong>Hoja de Parámetros de Sitio</strong> firmada por el Ingeniero de Planificación / Prevención de Riesgos. Este módulo es pre-operativo: no autoriza la operación en producción ni la reparación de accesorios en campo.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var questions = document.querySelectorAll('.q');
+  var total = questions.length;
+  var answered = 0;
+  var score = 0;
+  var scoreEl = document.getElementById('score-line');
+  var verdictEl = document.getElementById('verdict');
+  var resetBtn = document.getElementById('quiz-reset');
+
+  function update(){
+    scoreEl.textContent = 'Respondidas: ' + answered + '/' + total + ' · Aciertos: ' + score + '/' + total;
+    if(answered === total){
+      if(score === total){
+        verdictEl.className = 'verdict show ok';
+        verdictEl.textContent = '✅ APTO — 3/3 aciertos. Cumple el criterio teórico de habilitación. Continúa con la evaluación práctica observada (Lecciones 1 y 2) y la firma del Acta de Capacitación.';
+      }else{
+        verdictEl.className = 'verdict show bad';
+        verdictEl.textContent = '❌ NO APTO — ' + score + '/3 aciertos. La habilitación exige el 100 %. Se requiere re-entrenamiento inmediato antes de reevaluar.';
+      }
+    }else{
+      verdictEl.className = 'verdict';
+      verdictEl.textContent = '';
+    }
+  }
+
+  questions.forEach(function(q){
+    q.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(q.classList.contains('answered')){ return; }
+        q.classList.add('answered');
+        if(btn.getAttribute('data-correct') === '1'){
+          score++;
+          btn.classList.add('is-correct');
+        }else{
+          btn.classList.add('is-wrong');
+          var right = q.querySelector('.opt[data-correct="1"]');
+          if(right){ right.classList.add('is-reveal'); }
+        }
+        answered++;
+        update();
+      });
+    });
+  });
+
+  resetBtn.addEventListener('click', function(){
+    answered = 0;
+    score = 0;
+    questions.forEach(function(q){
+      q.classList.remove('answered');
+      q.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('is-correct','is-wrong','is-reveal');
+      });
+    });
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

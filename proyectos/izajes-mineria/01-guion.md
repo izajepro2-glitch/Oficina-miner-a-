@@ -1,5 +1,7 @@
 # MÓDULO PEDAGÓGICO: IZAJES SEGUROS EN MINERÍA
-**Proyecto:** izajes-mineria | **Versión:** 1.0 | **Público:** Operadores de camión pluma, grúa torre, riggers, señaleros y personal de apoyo en faena (Subterránea y Tajo Abierto)
+
+**Proyecto:** izajes-mineria | **Versión:** 1.0 | **Público:** Operadores de camión pluma, grúa torre, riggers, señaleros y personal de apoyo en faena (Subterránea y Tajo Abierto)  
+**Nota de validación:** Los valores numéricos exactos (SWL/WLL, velocidades de viento máx, ángulos de eslingado, radios de giro, capacidades de estrobos) **no están definidos en este módulo**. Deben completarse en la "Hoja de Parámetros de Sitio" validada y firmada por el Ingeniero de Planificación / Prevención de Riesgos de la faena antes de cada sesión de capacitación.
 
 ---
 
@@ -10,7 +12,7 @@ Al finalizar este módulo, el participante será capaz de:
 2.  **Aplicar el protocolo de delimitación y comunicación** (Señales manuales estandarizadas / Radio VHF canal dedicado) para establecer la "Zona Prohibida" y "Línea de Fuego", garantizando que cero personas se expongan bajo la carga suspendida o en trayectoria de balanceo.
 3.  **Tomar la decisión de DETENER el izaje** (Autoridad de Paro) ante condiciones dinámicas cambiantes: viento > límite operacional del equipo, terreno inestable/hundimiento, interferencias con otras faenas o falla de comunicación, sin esperar orden superior.
 
-> **NOTA DE VALIDACIÓN EN SITIO:** Los valores numéricos exactos (ej. velocidad máxima de viento permitida en m/s, ángulos máximos de eslingado, capacidades de carga SWL/WLL específicos por equipo) **NO están definidos en este módulo**. Deben ser completados en la "Hoja de Parámetros de Sitio" validada por el Ingeniero de Planificación / Prevención de Riesgos de la faena antes de la capacitación.
+> **NOTA:** La autoridad técnica escrita (Hoja de Parámetros de Sitio) **prevalece** sobre órdenes verbales de superiores o presión operativa. Todo parámetro numérico debe contrastarse con dicho documento vigente.
 
 ---
 
@@ -19,7 +21,7 @@ Al finalizar este módulo, el participante será capaz de:
 ### LECCIÓN 1: "La Carga No Miente: Inspección Física y Centro de Gravedad"
 **Escenario:** Tajo Abierto. Izaje de estructura metálica (skid de bombeo) con camión pluma 30T. La carga tiene puntos de izaje marcados, pero uno presenta grieta en soldadura y el centro de gravedad (CG) visual no coincide con el centro geométrico.
 **Tarea Práctica:**
-1.  **Rechazo por criterio:** El operador y rigger deben identificar la grieta (critério: fisura en zona de tensión) y rechazar el punto de anclaje *antes* de colocar el eslabón.
+1.  **Rechazo por criterio:** El operador y rigger deben identificar la grieta (criterio: fisura en zona de tensión) y rechazar el punto de anclaje *antes* de colocar el eslabón.
 2.  **Determinación CG real:** Usar cinta métrica y plomada para estimar CG real vs puntos de izaje. Calcular excentricidad.
 3.  **Configuración eslingas:** Seleccionar eslingas de 4 patas (grado 8/10) con longitudes desiguales para nivelar carga (simular con tacos/calzos si no hay tensor).
 4.  **Verificación "Mano a Mano":** Rigger y Operador confirman visualmente que la carga queda nivelada a 30cm del suelo (izaje de prueba) antes de subir a altura.
@@ -41,11 +43,11 @@ Al finalizar este módulo, el participante será capaz de:
 ### LECCIÓN 3: "Condiciones de No-Izaje: Viento, Terreno e Interferencias"
 **Escenario:** Tajo Abierto. Camión pluma 50T izando malla de protección (vela) para talud. Viento racheado. Terreno de relleno sanitario compactado (riesgo asentamiento diferencial). Paso de camiones de acarreo (CAEX) en ruta adyacente.
 **Tarea Práctica (Mesa de Decisión / Roleplay):**
-1.  **Lectura Anemómetro Portátil:** Operador lee valor actual y racha máx. Compara con **Hoja de Parámetros de Sitio** (ej. Límite: 12 m/s o 45 km/h - *Valor a validar en sitio*).
+1.  **Lectura Anemómetro Portátil:** Operador lee valor actual y racha máx. Compara con **Hoja de Parámetros de Sitio** (límite a validar en sitio).
 2.  **Inspección Terreno:** Verificar tacos/patas estabilizadoras: hundimiento > 5cm en 5 min = **NO IZAJE**. Uso de platones/distribución de carga.
 3.  **Gestión Interferencias:** Coordinación con Control Tráfico/Despacho. "Ventana de Izaje" confirmada por radio con Jefe Turno. Bloqueo físico de ruta (conos + personal banderillero) durante la maniobra.
 4.  **Decisión Final:** Si *una sola* condición falla (Viento > Límite O Terreno inestable O Ruta no bloqueada) -> **IZAJE CANCELADO / POSTERGADO**. Registrar en bitácora motivo técnico.
-**EPP Crítico:** Anemómetro de mano (herramienta, no EPP), chaleco alta visibilidad Clase 3 (tráfico CAEX), protector solar / ropa UV (exposición prolongada en espera).
+**EPP Crítico:** Chaleco alta visibilidad Clase 3 (tráfico CAEX), ropa UV (exposición prolongada en espera). Anemómetro de mano como herramienta de trabajo (no EPP sustitutivo).
 
 ---
 
@@ -61,7 +63,8 @@ Al finalizar este módulo, el participante será capaz de:
 ---
 
 ### LECCIÓN 5 (Opcional - Avanzada): "Izaje Tándem / Múltiples Grúas: Planificación Escrita"
-**Escenario:** Izaje de transformador 40T (Largo 6m) con 2 Camiones Pluma 30T c/u. Requiere Plan de Izaje Escrito (Lift Plan) firmado.
+*Solo si la faena lo requiere con Plan de Izaje Written firmado. No es eje central del módulo base.*
+**Escenario:** Izaje de transformador 40T (Largo 6m) con 2 Camiones Pluma 30T c/u.
 **Tarea Práctica:**
 1.  Revisar Plan de Izaje: Croquis con radios, ángulos de pluma, % carga por grúa (ej. 60/40 por CG descentrado), secuencia de izaje (tensionar -> nivelar -> trasladar -> bajar).
 2.  **Reunión Previa (Toolbox Específico):** Leer plan en voz alta. Definir "Comandante de Izaje" (única voz de mando). Definir señales de emergencia específicas para tándem.
@@ -71,16 +74,13 @@ Al finalizar este módulo, el participante será capaz de:
 ---
 
 ## 3. EVALUACIÓN CORTA DE VALIDACIÓN (3 Preguntas)
-
 **Instrucción:** Marque la alternativa correcta. Se requiere 100% de aciertos (3/3) para habilitación. Cada respuesta incluye la justificación técnica operativa.
-
----
 
 ### PREGUNTA 1: VERIFICACIÓN PREVIA
 **Durante la inspección visual de una eslinga de poliéster (estropo redondo) antes de un izaje, detectas que la funda exterior presenta cortes transversales que afectan aproximadamente el 15% del ancho de la cinta, pero el alma interna (núcleo) se ve intacta al tacto. ¿Cuál es la acción correcta?**
 
-A) Usarla igual, ya que el alma interna soporta la carga y la funda solo protege de abrasión.
-B) **RECHAZARLA e inutilizarla (cortar el ojo/etiqueta) inmediatamente.** Un corte > 10% del ancho en la funda indica daño estructural en las fibras de carga subyacentes, aunque no se vean.
+A) Usarla igual, ya que el alma interna soporta la carga y la funda solo protege de abrasión.  
+B) **RECHAZARLA e inutilizarla (cortar el ojo/etiqueta) inmediatamente.** Un corte > 10% del ancho en la funda indica daño estructural en las fibras de carga subyacentes, aunque no se vean.  
 C) Aplicar cinta de alta resistencia sobre el corte como refuerzo temporal y usarla solo para cargas livianas (< 50% SWL).
 
 > **EXPLICACIÓN:** **Correcta: B.** La funda *es* parte estructural en estrobos redondos (protege y comparte carga). Normas (ASME B30.9, EN 1492) establecen criterio de rechazo por corte/desgaste > 10% del ancho. "No se ve daño" no equivale a "no hay daño". La reparación casera (C) está terminantemente prohibida.
@@ -90,8 +90,8 @@ C) Aplicar cinta de alta resistencia sobre el corte como refuerzo temporal y usa
 ### PREGUNTA 2: LÍNEA DE FUEGO Y AUTORIDAD DE PARO
 **Estás actuando como Señalero en un izaje subterráneo. La carga (malla de acero) comienza a girar lentamente por efecto de torsión del cable, acercándose a un operador que está *fuera* de la cinta de delimitación pero *dentro* de la trayectoria proyectada del giro (Línea de Fuego Dinámica). El operador de la grúa no ha detectado el giro. ¿Cuál es tu primera acción?**
 
-A) Correr hacia el operador en riesgo y empujarlo fuera de la zona gritando "¡Cuidado!".
-B) Dar la señal de "BAJAR LENTAMENTE" para intentar posar la carga y detener el giro.
+A) Correr hacia el operador en riesgo y empujarlo fuera de la zona gritando "¡Cuidado!".  
+B) Dar la señal de "BAJAR LENTAMENTE" para intentar posar la carga y detener el giro.  
 C) **Activar "PARO - PARO - PARO" (Radio y Señal Manual: Brazos cruzados sobre cabeza) INMEDIATAMENTE.** La prioridad es detener la energía del movimiento; la carga no debe moverse mientras haya personal en línea de fuego.
 
 > **EXPLICACIÓN:** **Correcta: C.** La Autoridad de Paro es inmediata e incondicional. Opción A expone al señalero (riesgo golpe/atrapamiento). Opción B mantiene la carga en movimiento (riesgo persiste). El paro detiene la fuente de energía. Luego se reubica personal y se reevalúa.
@@ -101,8 +101,8 @@ C) **Activar "PARO - PARO - PARO" (Radio y Señal Manual: Brazos cruzados sobre 
 ### PREGUNTA 3: CONDICIONES AMBIENTALES Y TERRENO
 **Operas un camión pluma 40T en tajo abierto. El anemómetro de mano marca 14 m/s (viento sostenido) con rachas a 18 m/s. La "Hoja de Parámetros de Sitio" validada para este equipo y configuración de pluma establece: "Viento máximo operativo: 12 m/s sostenido / 15 m/s racha". El Jefe de Turno te presiona por radio: "El viento es de lado, no afecta la pluma, termina el izaje que nos atrasamos". ¿Cuál es tu decisión operativa?**
 
-A) Continuar el izaje reduciendo la velocidad de movimiento de pluma, ya que el viento es lateral y el Jefe de Turno autorizó.
-B) **DETENER EL IZAJE (Paro Seguro), bajar la carga a suelo, retractar pluma y asegurar equipo.** Reportar en bitácora: "Izaje suspendido por viento > parámetros de sitio (14 m/s > 12 m/s límite)". La autoridad técnica del parámetro escrito prevalece sobre la orden operativa verbal.
+A) Continuar el izaje reduciendo la velocidad de movimiento de pluma, ya que el viento es lateral y el Jefe de Turno autorizó.  
+B) **DETENER EL IZAJE (Paro Seguro), bajar la carga a suelo, retractar pluma y asegurar equipo.** Reportar en bitácora: "Izaje suspendido por viento > parámetros de sitio (14 m/s > 12 m/s límite)". La autoridad técnica del parámetro escrito prevalece sobre la orden operativa verbal.  
 C) Consultar al Ingeniero de Planificación (disponible en 30 min) manteniendo la carga suspendida a 2m de altura a la espera de su criterio.
 
 > **EXPLICACIÓN:** **Correcta: B.** Los parámetros de sitio (Lift Plan / Hoja de Parámetros) son la **ley operativa** para ese izaje. Excederlos invalida la planificación de seguridad. La presión operativa (Jefe Turno) no anula límites físicos de estabilidad (volcamiento). Mantener carga suspendida (C) aumenta riesgo de volcamiento por racha. La decisión de paro es del Operador/Rigger en terreno.
@@ -115,5 +115,5 @@ C) Consultar al Ingeniero de Planificación (disponible en 30 min) manteniendo l
 *   **Documentación:** Firmar "Acta de Capacitación y Habilitación Izajes" + Entrega de "Tarjeta de Autorización Izajes" (vigencia 12 meses) con código QR a Hoja de Parámetros de Sitio vigente.
 
 ---
-**FIN DEL MÓDULO PEDAGÓGICO**
-*Este documento contiene procedimientos confirmados. Los parámetros numéricos (SWL, Viento máx, Ángulos, Radios) requieren validación en "Hoja de Parámetros de Sitio" firmada por Ingeniería/Prevención de Riesgos de la faena antes de su uso en terreno.*
+**FIN DEL MÓDULO PEDAGÓGICO**  
+*Este documento contiene procedimientos confirmados. Los parámetros numéricos (SWL, Viento máx, Ángulos, Radios) requieren validación en "Hoja de Parámetros de Sitio" firmada por Ingeniería/Prevención de Riesgos de la faena an...*
