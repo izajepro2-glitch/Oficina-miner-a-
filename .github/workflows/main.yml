@@ -4,19 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       project:
-        description: 'Nombre del proyecto (ej. seguridad-minera-basica)'
+        description: 'Nombre del proyecto (ej. izajes-mineria)'
         required: true
-        default: 'seguridad-minera-basica'
+        default: 'izajes-mineria'
       role:
-        description: 'Rol a ejecutar en este turno'
+        description: 'Rol a ejecutar (o pipeline-completo para correr todo)'
         required: true
         type: choice
+        default: pipeline-completo
         options:
+          - pipeline-completo
           - 00-gerente-general
           - 00-investigador
           - 01-redactor
           - 02-editor
           - 03-integrador
+      tarea:
+        description: 'Tarea inicial opcional (se guarda en brief.md)'
+        required: false
+        default: ''
 
 jobs:
   run-agent:
@@ -32,17 +38,45 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Ejecutar script de automatización del agente
+      - name: Guardar brief.md si se ingreso tarea inicial
+        if: inputs.tarea != ''
+        env:
+          PROJECT_NAME: ${{ inputs.project }}
+          TAREA_INICIAL: ${{ inputs.tarea }}
+        run: |
+          python3 - <<'EOF'
+          import os
+          project = os.environ["PROJECT_NAME"].strip()
+          tarea = os.environ["TAREA_INICIAL"].strip()
+          proj_dir = os.path.join("proyectos", project)
+          os.makedirs(proj_dir, exist_ok=True)
+          brief_path = os.path.join(proj_dir, "brief.md")
+          with open(brief_path, "w", encoding="utf-8") as f:
+              f.write(tarea + "\n")
+          print(f"OK: {brief_path} actualizado.")
+          EOF
+
+      - name: Ejecutar agente(s)
         env:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
           PROJECT_NAME: ${{ inputs.project }}
-          ROLE_NAME: ${{ inputs.role }}
+          SELECTED_ROLE: ${{ inputs.role }}
         run: |
-          python3 scripts/run_agent.py
+          if [ "$SELECTED_ROLE" = "pipeline-completo" ]; then
+            for ROLE in 00-gerente-general 00-investigador 01-redactor 02-editor 03-integrador; do
+              echo "========================================="
+              echo "Ejecutando rol: $ROLE"
+              echo "========================================="
+              ROLE_NAME="$ROLE" python3 scripts/run_agent.py
+            done
+          else
+            ROLE_NAME="$SELECTED_ROLE" python3 scripts/run_agent.py
+          fi
 
       - name: Realizar Commit y Push automático solo si hay cambios
+        if: always()
         run: |
           git config --global user.name "AI Office Bot"
           git config --global user.email "bot@users.noreply.github.com"
