@@ -1,7 +1,7 @@
 {
-  "ultimo_rol": "01-redactor",
-  "entregable_generado": "01-guion.md",
-  "fecha_utc": "2026-12-22T00:57:36.417848+00:00",
+  "ultimo_rol": "02-editor",
+  "entregable_generado": "02-revision.md",
+  "fecha_utc": "2026-12-22T01:05:54.479626+00:00",
   "modelo": "openrouter/free",
-  "resumen_corto": "01-redactor -> 01-guion.md"
+  "resumen_corto": "02-editor -> 02-revision.md"
 }
