@@ -152,7 +152,11 @@ def main():
 
     ai_output, model_used = call_ai_api(system_prompt, user_prompt)
 
-    if "01-redactor" in role_file:
+    if "00-gerente" in role_file:
+        output_filename = "00-propuesta-gg.md"
+    elif "00-investigador" in role_file:
+        output_filename = "00-investigacion.md"
+    elif "01-redactor" in role_file:
         output_filename = "01-guion.md"
     elif "02-editor" in role_file:
         output_filename = "02-revision.md"
