@@ -9,6 +9,7 @@ import datetime
 
 MAX_CHARS_PER_FILE = 12000
 
+
 def clean_html_output(text):
     cleaned = text.strip()
     if cleaned.startswith("```"):
@@ -20,14 +21,38 @@ def clean_html_output(text):
         cleaned = "\n".join(lines).strip()
     return cleaned
 
+
+def normalize_base_url(raw_url):
+    url = (raw_url or "").strip().rstrip("/")
+    if not url:
+        return "[https://openrouter.ai/api/v1/chat/completions](https://openrouter.ai/api/v1/chat/completions)"
+    if url.endswith("/chat/completions"):
+        return url
+    if url.endswith("/api/v1") or url.endswith("/v1"):
+        return f"{url}/chat/completions"
+    return url
+
+
+def get_model_name(base_url):
+    env_model = (os.getenv("AI_MODEL") or "").strip()
+    if env_model:
+        return env_model
+    if "openrouter.ai" in base_url:
+        return "meta-llama/llama-3.3-70b-instruct:free"
+    return "llama-3.3-70b-versatile"
+
+
 def call_ai_api(system_prompt, user_content):
     api_key = (os.getenv("AI_API_KEY") or "").strip()
-    base_url = (os.getenv("AI_BASE_URL") or "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = (os.getenv("AI_MODEL") or "llama-3.3-70b-versatile").strip()
+    base_url = normalize_base_url(os.getenv("AI_BASE_URL"))
+    model = get_model_name(base_url)
 
     if not api_key:
         print("Error critico: AI_API_KEY no esta configurada en Secrets -> Actions.")
         sys.exit(1)
+
+    print(f"[INFO] Endpoint: {base_url}")
+    print(f"[INFO] Modelo: {model}")
 
     payload = {
         "model": model,
@@ -38,39 +63,57 @@ def call_ai_api(system_prompt, user_content):
         "temperature": 0.3,
     }
 
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+        "User-Agent": "Oficina-Mineria-Agent/1.0",
+    }
+    if "openrouter.ai" in base_url:
+        headers["HTTP-Referer"] = "[https://github.com/izajepro2-glitch/Oficina-miner-a-](https://github.com/izajepro2-glitch/Oficina-miner-a-)"
+        headers["X-Title"] = "Oficina Mineria IA"
+
     last_err = None
     for attempt in range(1, 4):
         req = urllib.request.Request(
             base_url,
             data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}",
-            },
+            headers=headers,
             method="POST",
         )
         try:
             with urllib.request.urlopen(req, timeout=90) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                content = data["choices"][0]["message"]["content"]
+                raw_resp = resp.read().decode("utf-8")
+                data = json.loads(raw_resp)
+                if "error" in data:
+                    raise RuntimeError(f"API error: {data['error']}")
+                choices = data.get("choices") or []
+                if not choices:
+                    raise ValueError(f"Respuesta sin 'choices': {raw_resp[:300]}")
+                content = choices[0].get("message", {}).get("content", "")
                 if not content or len(content.strip()) < 15:
                     raise ValueError("Respuesta vacia o incompleta.")
-                return content
+                return content, model
         except urllib.error.HTTPError as e:
-            last_err = f"HTTP {e.code}: {e.read().decode('utf-8', errors='ignore')[:300]}"
+            err_body = e.read().decode("utf-8", errors="ignore")[:500]
+            last_err = f"HTTP {e.code}: {err_body}"
             if e.code in (429, 500, 502, 503, 504) and attempt < 3:
-                time.sleep(attempt * 5)
+                wait_s = attempt * 5
+                print(f"[WARN] Intento {attempt} fallo ({e.code}). Reintentando en {wait_s}s...")
+                time.sleep(wait_s)
                 continue
             break
         except Exception as e:
             last_err = str(e)
             if attempt < 3:
-                time.sleep(attempt * 3)
+                wait_s = attempt * 3
+                print(f"[WARN] Intento {attempt} fallo ({last_err}). Reintentando en {wait_s}s...")
+                time.sleep(wait_s)
                 continue
             break
 
     print(f"Error al invocar la API de IA: {last_err}")
     sys.exit(1)
+
 
 def main():
     project = (os.getenv("PROJECT_NAME") or "").strip()
@@ -107,7 +150,7 @@ def main():
         "Ejecuta tu rol estrictamente."
     )
 
-    ai_output = call_ai_api(system_prompt, user_prompt)
+    ai_output, model_used = call_ai_api(system_prompt, user_prompt)
 
     if "01-redactor" in role_file:
         output_filename = "01-guion.md"
@@ -123,7 +166,6 @@ def main():
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(ai_output)
 
-    model_used = (os.getenv("AI_MODEL") or "llama-3.3-70b-versatile").strip()
     estado = {
         "ultimo_rol": role_file,
         "entregable_generado": output_filename,
@@ -135,6 +177,7 @@ def main():
         json.dump(estado, f, indent=2, ensure_ascii=False)
 
     print(f"OK: {output_path} y estado.json actualizados.")
+
 
 if __name__ == "__main__":
     main()
