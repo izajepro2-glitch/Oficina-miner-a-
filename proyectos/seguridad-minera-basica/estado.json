@@ -1,7 +1,7 @@
 {
-  "ultimo_rol": "00-gerente-general",
-  "entregable_generado": "00-propuesta-gg.md",
-  "fecha_utc": "2026-12-22T01:17:00.024452+00:00",
+  "ultimo_rol": "03-integrador",
+  "entregable_generado": "index.html",
+  "fecha_utc": "2026-12-22T01:20:57.078690+00:00",
   "modelo": "openrouter/free",
-  "resumen_corto": "00-gerente-general -> 00-propuesta-gg.md"
+  "resumen_corto": "03-integrador -> index.html"
 }

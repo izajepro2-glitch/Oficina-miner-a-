@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad Básica en Minería</title>
+<style>
+  :root{
+    --primary:#1e3a5f;
+    --primary-light:#2a5298;
+    --accent:#e8a838;
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --text:#2d3748;
+    --text-muted:#5a6a7a;
+    --border:#e2e8f0;
+    --correct:#27ae60;
+    --incorrect:#e74c3c;
+    --shadow:0 2px 8px rgba(0,0,0,.08);
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--primary-light);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:960px;margin:0 auto;padding:1.5rem}
+  header{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:2rem 1.5rem;text-align:center;border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius);box-shadow:var(--shadow)}
+  header h1{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:.5rem;font-weight:700}
+  header p{font-size:clamp(.9rem,2.5vw,1.1rem);opacity:.9;max-width:700px;margin:0 auto}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:1rem;font-size:.85rem;opacity:.85}
+  .meta span{background:rgba(255,255,255,.15);padding:.3rem .7rem;border-radius:999px}
+  main{padding:1.5rem 0}
+  section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:1.5rem;overflow:hidden}
+  section h2{background:var(--primary);color:#fff;padding:1rem 1.5rem;font-size:1.25rem;font-weight:600}
+  .section-body{padding:1.5rem}
+  .objectives{display:grid;gap:1rem}
+  .objective{display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:#f8fafc;border-radius:8px;border-left:4px solid var(--accent)}
+  .objective-number{flex-shrink:0;width:28px;height:28px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+  .lessons{display:grid;gap:1rem}
+  .lesson-card{border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:box-shadow .2s}
+  .lesson-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1)}
+  .lesson-header{background:#f8fafc;padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .lesson-number{background:var(--primary);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0}
+  .lesson-title{font-weight:600;font-size:1.1rem;color:var(--primary)}
+  .lesson-body{padding:1.25rem}
+  .case-box{background:#fff8e8;border-left:4px solid var(--accent);padding:1rem 1.25rem;margin-top:1rem;border-radius:0 8px 8px 0;font-size:.95rem}
+  .case-label{font-weight:600;color:var(--primary);margin-bottom:.5rem;display:block}
+  .quiz{display:grid;gap:1.5rem}
+  .question{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:1.25rem}
+  .question-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap}
+  .q-number{background:var(--primary);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+  .question-text{font-weight:600;font-size:1.05rem}
+  .options{display:grid;gap:.5rem}
+  .option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:#fff;border:2px solid var(--border);border-radius:6px;cursor:pointer;transition:all .2s;font-size:.95rem}
+  .option:hover{border-color:var(--primary-light);background:#f0f4fa}
+  .option input{appearance:none;width:20px;height:20px;border:2px solid var(--primary-light);border-radius:50%;position:relative;flex-shrink:0;cursor:pointer}
+  .option input:checked{background:var(--primary-light);border-color:var(--primary-light)}
+  .option input:checked::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;background:#fff;border-radius:50%}
+  .option.correct{border-color:var(--correct);background:#e8f8f0}
+  .option.incorrect{border-color:var(--incorrect);background:#fdeaea}
+  .option-label{flex:1;cursor:pointer}
+  .feedback{margin-top:1rem;padding:1rem;background:#fff;border-radius:6px;border-left:4px solid var(--primary);display:none}
+  .feedback.show{display:block;animation:fadeIn .3s}
+  .feedback.correct{border-left-color:var(--correct)}
+  .feedback.incorrect{border-left-color:var(--incorrect)}
+  .feedback-title{font-weight:600;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .feedback-title.correct{color:var(--correct)}
+  .feedback-title.incorrect{color:var(--incorrect)}
+  .explanation{font-size:.95rem;color:var(--text-muted)}
+  .btn-check{margin-top:1rem;padding:.75rem 1.5rem;background:var(--primary);color:#fff;border:none;border-radius:6px;font-weight:600;font-size:1rem;cursor:pointer;transition:background .2s}
+  .btn-check:hover{background:var(--primary-light)}
+  .btn-check:disabled{background:#a0b4cc;cursor:not-allowed}
+  .results{text-align:center;padding:2rem;display:none}
+  .results.show{display:block}
+  .score{font-size:2.5rem;font-weight:700;color:var(--primary);margin-bottom:.5rem}
+  .score-message{font-size:1.1rem;color:var(--text-muted);margin-bottom:1.5rem}
+  .btn-restart{padding:.75rem 2rem;background:var(--accent);color:#1e3a5f;border:none;border-radius:6px;font-weight:600;font-size:1rem;cursor:pointer;transition:background .2s}
+  .btn-restart:hover{background:#d4962e}
+  footer{text-align:center;padding:2rem 1.5rem;color:var(--text-muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:1rem}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  @media (max-width:600px){
+    .container{padding:1rem}
+    header{padding:1.5rem 1rem;border-radius:0}
+    section h2{padding:1rem}
+    .section-body{padding:1rem}
+    .lesson-header{flex-direction:column;align-items:flex-start;gap:.5rem}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Seguridad Básica en Minería</h1>
+    <p>Módulo obligatorio de formación para personal de operaciones mineras — Nivel 1: Identificación de riesgos, uso correcto de EPP y procedimientos de emergencia.</p>
+    <div class="meta">
+      <span>Duración: 2 días presenciales + 4 semanas online</span>
+      <span>Público: Operarios, supervisores, nuevo ingreso</span>
+      <span>Versión: Revisión técnica aprobada</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="objetivos">
+      <h2>Objetivos Operativos</h2>
+      <div class="section-body">
+        <div class="objectives">
+          <div class="objective">
+            <div class="objective-number">1</div>
+            <div>
+              <strong>Identificar y utilizar correctamente el Equipo de Protección Personal (EPP)</strong> para prevenir lesiones en la labor minera.
+            </div>
+          </div>
+          <div class="objective">
+            <div class="objective-number">2</div>
+            <div>
+              <strong>Reconocer los riesgos principales del sitio</strong> y aplicar los procedimientos de prevención antes de iniciar cualquier actividad.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lecciones">
+      <h2>Lecciones en Terreno</h2>
+      <div class="section-body">
+        <div class="lessons">
+          <article class="lesson-card">
+            <div class="lesson-header">
+              <div class="lesson-number">1</div>
+              <h3 class="lesson-title">Conocer el sitio y los peligros</h3>
+            </div>
+            <div class="lesson-body">
+              <p><strong>Contenido:</strong> Revisión de la zona, señalización, riesgos de caída, explosión y exposición al polvo.</p>
+              <div class="case-box">
+                <span class="case-label">Caso práctico:</span> Antes de ingresar a la zona de extracción, el equipo revisa el plano del taladro, verifica la señalización de “Zona de explosivos” y confirma la ubicación de los puntos de reunión. Cada operario comprueba que su casco esté en buen estado y que el cinturón de seguridad esté puesto.
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-header">
+              <div class="lesson-number">2</div>
+              <h3 class="lesson-title">Uso correcto del EPP</h3>
+            </div>
+            <div class="lesson-body">
+              <p><strong>Contenido:</strong> Casco con visor, guantes anti‑corte, botas con punta de acero, protección auditiva, respiratoria y arnés.</p>
+              <div class="case-box">
+                <span class="case-label">Caso práctico:</span> En la zona de perforación, el supervisor entrega a cada trabajador su casco con visor, guantes anti‑corte, botas con punta de acero y protector auditivo. Se realiza una “prueba de ajuste” para asegurarse de que el casco no se mueva y que los guantes cubran completamente la mano.
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-header">
+              <div class="lesson-number">3</div>
+              <h3 class="lesson-title">Procedimientos de emergencia</h3>
+            </div>
+            <div class="lesson-body">
+              <p><strong>Contenido:</strong> Evacuación, uso de extintores (clases B y C), primeros auxilios (venda torácica) y comunicación.</p>
+              <div class="case-box">
+                <span class="case-label">Caso práctico:</span> Simulación de fuga de gas. El equipo practica la ruta de evacuación, localiza los extintores de clase B y C, y el encargado de primeros auxilios muestra cómo aplicar una venda torácica a un compañero que simula inhalación de polvo.
+              </div>
+            </div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-header">
+              <div class="lesson-number">4</div>
+              <h3 class="lesson-title">Inspección y mantenimiento del EPP y herramientas</h3>
+            </div>
+            <div class="lesson-body">
+              <p><strong>Contenido:</strong> Checklist diario, registro de daños y reposición inmediata.</p>
+              <div class="case-box">
+                <span class="case-label">Caso práctico:</span> Al final del turno, cada operario revisa su casco en busca de grietas, verifica la integridad de los guantes y registra cualquier anomalía en la hoja de control. Se sustituyen los guantes desgastados antes de la siguiente jornada.
+              </div>
+            </div          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluacion">
+      <h2>Evaluación Interactiva</h2>
+      <div class="section-body">
+        <p style="margin-bottom:1rem;color:var(--text-muted)">Responde las 3 preguntas de opción múltiple. Selecciona una opción y pulsa <strong>Verificar</strong> para ver la explicación.</p>
+        <div class="quiz" id="quiz"></div>
+        <div class="results" id="results">
+          <div class="score" id="scoreDisplay">0 / 3</div>
+          <p class="score-message" id="scoreMessage"></p>
+          <button class="btn-restart" onclick="restartQuiz()">Reintentar evaluación</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Módulo <strong>Seguridad Básica en Minería</strong> — Versión revisada y aprobada por el editor técnico de cursos de seguridad minera.</p>
+    <p>Basado en la propuesta ejecutiva <code>00-propuesta-gg.md</code>, guion <code>01-guion.md</code> y revisión <code>02-revision.md</code>.</p>
+  </footer>
+</div>
+
+<script>
+const quizData = [
+  {
+    question: "¿Cuál es el primer paso antes de iniciar una actividad en una zona de riesgo?",
+    options: [
+      { text: "Ponerse el casco solo.", correct: false },
+      { text: "Revisar la señalización y los peligros del área.", correct: true },
+      { text: "Iniciar la perforación sin inspección.", correct: false }
+    ],
+    explanation: "La revisión de la zona y la señalización permiten identificar los riesgos y tomar las precauciones necesarias antes de cualquier acción."
+  },
+  {
+    question: "¿Qué elemento del EPP protege contra impactos en la cabeza?",
+    options: [
+      { text: "Guantes.", correct: false },
+      { text: "Botas de seguridad.", correct: false },
+      { text: "Casco.", correct: true }
+    ],
+    explanation: "El casco está diseñado para absorber y distribuir la fuerza de impacto, evitando lesiones cervicales."
+  },
+  {
+    question: "En caso de incendio de materiales inflamables, ¿qué tipo de extintor se debe usar?",
+    options: [
+      { text: "Clase A.", correct: false },
+      { text: "Clase B.", correct: true },
+      { text: "Clase C.", correct: false }
+    ],
+    explanation: "Los incendios de líquidos inflamables (petróleo, gas) requieren extintores de clase B, que contienen agentes químicos o CO₂ adecuados para ese tipo de fuego."
+  }
+];
+
+const quizContainer = document.getElementById('quiz');
+const resultsContainer = document.getElementById('results');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const scoreMessage = document.getElementById('scoreMessage');
+
+let currentAnswers = new Array(quizData.length).fill(null);
+
+function renderQuiz() {
+  quizContainer.innerHTML = '';
+  quizData.forEach((q, idx) => {
+    const div = document.createElement('div');
+    div.className = 'question';
+    div.dataset.index = idx;
+    div.innerHTML = `
+      <div class="question-header">
+        <span class="q-number">${idx + 1}</span>
+        <span class="question-text">${q.question}</span>
+      </div>
+      <div class="options" role="radiogroup" aria-label="Opciones de la pregunta ${idx + 1}"></div>
+      <button class="btn-check" onclick="checkAnswer(${idx})" id="btn-${idx}">Verificar</button>
+      <div class="feedback" id="feedback-${idx}" aria-live="polite"></div>
+    `;
+    const optionsContainer = div.querySelector('.options');
+    q.options.forEach((opt, oIdx) => {
+      const label = document.createElement('label');
+      label.className = 'option';
+      label.innerHTML = `
+        <input type="radio" name="q${idx}" value="${oIdx}" ${currentAnswers[idx] === oIdx ? 'checked' : ''} onchange="selectOption(${idx}, ${oIdx})">
+        <span class="option-label">${opt.text}</span>
+      `;
+      optionsContainer.appendChild(label);
+    });
+    quizContainer.appendChild(div);
+    if (currentAnswers[idx] !== null) {
+      updateFeedbackUI(idx);
+    }
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  currentAnswers[qIdx] = oIdx;
+  const questionEl = quizContainer.querySelector(`.question[data-index="${qIdx}"]`);
+  questionEl.querySelectorAll('.option').forEach((el, i) => {
+    el.querySelector('input').checked = i === oIdx;
+  });
+}
+
+function checkAnswer(qIdx) {
+  if (currentAnswers[qIdx] === null) {
+    alert('Por favor selecciona una opción.');
+    return;
+  }
+  updateFeedbackUI(qIdx, true);
+  const btn = document.getElementById(`btn-${qIdx}`);
+  btn.disabled = true;
+  btn.textContent = 'Verificado';
+  checkCompletion();
+}
+
+function updateFeedbackUI(qIdx, showExplanation = false) {
+  const q = quizData[qIdx];
+  const selected = currentAnswers[qIdx];
+  const correctIdx = q.options.findIndex(o => o.correct);
+  const isCorrect = selected === correctIdx;
+  const feedbackEl = document.getElementById(`feedback-${qIdx}`);
+  const options = feedbackEl.parentElement.querySelectorAll('.option');
+  options.forEach((el, i) => {
+    el.classList.remove('correct', 'incorrect');
+    if (i === correctIdx) el.classList.add('correct');
+    if (i === selected && !isCorrect) el.classList.add('incorrect');
+  });
+  feedbackEl.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+  feedbackEl.innerHTML = `
+    <div class="feedback-title ${isCorrect ? 'correct' : 'incorrect'}">
+      ${isCorrect ? '✓ Respuesta correcta' : '✗ Respuesta incorrecta'}
+    </div>
+    <div class="explanation">${q.explanation}</div>
+  `;
+}
+
+function checkCompletion() {
+  if (currentAnswers.every(a => a !== null)) {
+    const correctCount = currentAnswers.filter((a, i) => a === quizData[i].options.findIndex(o => o.correct)).length;
+    scoreDisplay.textContent = `${correctCount} / ${quizData.length}`;
+    if (correctCount === quizData.length) {
+      scoreMessage.textContent = '¡Excelente! Has aprobado la evaluación con puntuación perfecta.';
+      scoreMessage.style.color = 'var(--correct)';
+    } else if (correctCount >= 2) {
+      scoreMessage.textContent = 'Buen trabajo. Repasa las explicaciones para afianzar los conceptos.';
+      scoreMessage.style.color = 'var(--primary)';
+    } else {
+      scoreMessage.textContent = 'Se recomienda repasar el módulo y volver a intentarlo.';
+      scoreMessage.style.color = 'var(--incorrect)';
+    }
+    quizContainer.style.display = 'none';
+    resultsContainer.classList.add('show');
+  }
+}
+
+function restartQuiz() {
+  currentAnswers = new Array(quizData.length).fill(null);
+  quizContainer.style.display = 'grid';
+  resultsContainer.classList.remove('show');
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
