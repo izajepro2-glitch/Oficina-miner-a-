@@ -12,6 +12,8 @@ on:
         required: true
         type: choice
         options:
+          - 00-gerente-general
+          - 00-investigador
           - 01-redactor
           - 02-editor
           - 03-integrador
