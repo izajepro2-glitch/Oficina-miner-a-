@@ -1,27 +1,24 @@
-# Oficina-miner-a- (V.1)
+# Oficina Cursos Minería
 
-Repositorio híbrido que combina una **oficina secuencial de agentes IA** (vía GitHub Actions + `scripts/run_agent.py`) y una **app Android en Kotlin / Material 3** (`app/`, Gradle), operada y revisada desde tablet o navegador[span_1](start_span)[span_1](end_span).
+Repositorio de producción y publicación de cursos técnicos para minería, operado desde tablet con **GitHub Actions** (`main.yml`) y publicado en **GitHub Pages**.
 
-- **Repo:** `izajepro2-glitch/Oficina-miner-a-` (rama `main`)[span_2](start_span)[span_2](end_span)
-- **Lenguajes principales:** HTML (~82.8%), Kotlin (~13.3%), Python (~3.9%)[span_3](start_span)[span_3](end_span)
+## Cursos del catálogo
+- **Izaje en minería** — Maniobras, aparejos, camión pluma / grúa y seguridad operacional.
+- **Seguridad en minería** — EPPs, control de riesgos (IPERC) y estándares en faena.
+- **Conducción de camioneta (en curso)** — Operación 4x4 en rajo/planta, puntos ciegos, fatiga y checklist previo.
 
----
+## Estructura del repositorio
+- `proyectos/<nombre-curso>/` — `schema.sql`, `seed.sql` e `index.html` autocontenido.
+- `roles/` — Definiciones secuenciales (`redactor`, `editor`, `integrador`).
+- `.github/workflows/main.yml` — Ejecución manual y remota (`workflow_dispatch`) con `project`, `role` y `tarea`.
+- `app/` — Cliente Android (Kotlin / Compose) con token GitHub guardado cifrado en la tablet (`EncryptedSharedPreferences`).
 
-## Estructura actual
+## Operación desde tablet
+1. Disparar `main.yml` desde la app Android o desde **Actions → Oficina de Agentes IA Secuencial → Run workflow**.
+2. Esperar el cierre de la corrida (1 proyecto y 1 rol a la vez; `pipeline-completo` tarda ~13–17 min).
+3. Verificar el despliegue en **Actions → pages-build-deployment** y revisar el resultado en GitHub Pages.
 
-```text
-.
-├── .github/workflows/   # Automatización (main.yml / pipeline por turnos)
-├── app/                 # App Android (Kotlin + Material 3)
-├── docs/briefs/         # Briefs y documentación de apoyo
-├── gradle/              # Wrapper y configuración Gradle
-├── proyectos/           # Proyectos activos y salidas del agente
-├── roles/               # Definición de roles secuenciales
-├── scripts/             # run_agent.py y utilidades
-├── .env.example
-├── .gitignore
-├── build.gradle.kts
-├── gradle.properties
-├── gradlew
-├── metadata.json
-└── settings.gradle.kts
+## Reglas de trabajo
+- **Secuencial:** no lanzar corridas encima del mismo proyecto mientras esté en curso.
+- **Seguridad:** nunca guardar tokens (`github_pat_...`) ni credenciales en el código o en archivos del repo.
+- **Trazabilidad:** no inventar normativas ni modificar esquemas SQL sin respaldo.
