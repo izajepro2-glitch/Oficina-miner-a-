@@ -24,80 +24,28 @@
 <body>
   <h1 id="title">Oficina-miner-a-</h1>
   <div id="meta" class="meta">Cargando estado...</div>
-
   <h2>Turnos y roles</h2>
   <section id="roles" class="grid"></section>
-
   <h2 id="files-title">Archivos generados</h2>
   <ul id="files"><li>Cargando archivos...</li></ul>
-
   <script>
-    const OWNER = "izajepro2-glitch";
-    const REPO = "Oficina-miner-a-";
-    const BRANCH = "main";
-
-    const params = new URLSearchParams(location.search);
-    const project = (params.get("project") || "izajes-mineria").replace(/[^a-zA-Z0-9._-]/g, "");
+    const OWNER = "izajepro2-glitch", REPO = "Oficina-miner-a-", BRANCH = "main";
+    const project = (new URLSearchParams(location.search).get("project") || "izajes-mineria").replace(/[^a-zA-Z0-9._-]/g, "");
     const basePath = `proyectos/${encodeURIComponent(project)}`;
-
-    const statusUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${basePath}/status.json?t=${Date.now()}`;
-    const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${basePath}?ref=${BRANCH}`;
-
     document.getElementById("files-title").textContent = `Archivos generados en proyectos/${project}/`;
-
-    async function loadStatus() {
-      const metaEl = document.getElementById("meta");
-      const rolesEl = document.getElementById("roles");
-
-      try {
-        const res = await fetch(statusUrl);
-        if (!res.ok) throw new Error(`Sin status.json (${res.status})`);
-        const d = await res.json();
-
+    fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${basePath}/status.json?t=${Date.now()}`)
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(`Sin status.json (${r.status})`)))
+      .then(d => {
         document.getElementById("title").textContent = `Oficina — ${d.project || project}`;
-        metaEl.textContent =
-          `Estado: ${d.run?.status || "-"} | Activo: ${d.run?.active_role || "-"} | Actualizado: ${d.updated_at || "-"}`;
-
-        rolesEl.innerHTML = (d.roles || []).map(role => `
-          <article class="card">
-            <div><strong>${role.order ?? ""}. ${role.name || role.id}</strong></div>
-            <span class="badge ${role.state || "pending"}">${role.state || "pending"}</span>
-          </article>
-        `).join("") || `<div class="card">Sin roles en status.json</div>`;
-      } catch (err) {
-        metaEl.textContent = `Estado: ${err.message}`;
-        rolesEl.innerHTML = "";
-      }
-    }
-
-    async function loadFiles() {
-      const filesEl = document.getElementById("files");
-      try {
-        const res = await fetch(apiUrl);
-        if (!res.ok) throw new Error(`No se pudo listar carpeta (${res.status})`);
-        const items = await res.json();
-
-        if (!Array.isArray(items) || items.length === 0) {
-          filesEl.innerHTML = "<li>Carpeta vacía o sin archivos.</li>";
-          return;
-        }
-
-        filesEl.innerHTML = items
-          .filter(item => item.type === "file")
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .map(item => `
-            <li>
-              <a href="${item.html_url}" target="_blank" rel="noopener noreferrer">${item.name}</a>
-              <small>${item.size} bytes</small>
-            </li>
-          `).join("");
-      } catch (err) {
-        filesEl.innerHTML = `<li>${err.message} (si el repo es privado, la API pública no responde sin token).</li>`;
-      }
-    }
-
-    loadStatus();
-    loadFiles();
+        document.getElementById("meta").textContent = `Estado: ${d.run?.status || "-"} | Activo: ${d.run?.active_role || "-"} | Actualizado: ${d.updated_at || "-"}`;
+        document.getElementById("roles").innerHTML = (d.roles || []).map(role => `<article class="card"><div><strong>${role.order ?? ""}. ${role.name || role.id}</strong></div><span class="badge ${role.state || "pending"}">${role.state || "pending"}</span></article>`).join("");
+      }).catch(e => { document.getElementById("meta").textContent = `Estado: ${e.message}`; });
+    fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${basePath}?ref=${BRANCH}`)
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(`API ${r.status}`)))
+      .then(items => {
+        document.getElementById("files").innerHTML = items.filter(i => i.type === "file").sort((a,b) => a.name.localeCompare(b.name))
+          .map(i => `<li><a href="${i.html_url}" target="_blank" rel="noopener noreferrer">${i.name}</a><small>${i.size} bytes</small></li>`).join("") || "<li>Sin archivos.</li>";
+      }).catch(e => { document.getElementById("files").innerHTML = `<li>${e.message}</li>`; });
   </script>
 </body>
 </html>
