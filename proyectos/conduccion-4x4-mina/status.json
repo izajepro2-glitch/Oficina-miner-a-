@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "project": "conduccion-4x4-mina",
+  "updated_at": "2026-12-23T11:49:40.365694+00:00",
+  "run": {
+    "id": "51324139899",
+    "mode": "pipeline-completo",
+    "status": "done",
+    "active_role": null
+  },
+  "roles": [
+    {
+      "id": "00-gerente-general",
+      "name": "00-gerente-general",
+      "order": 1,
+      "state": "done"
+    },
+    {
+      "id": "00-investigador",
+      "name": "00-investigador",
+      "order": 2,
+      "state": "done"
+    },
+    {
+      "id": "01-redactor",
+      "name": "01-redactor",
+      "order": 3,
+      "state": "done"
+    },
+    {
+      "id": "02-editor",
+      "name": "02-editor",
+      "order": 4,
+      "state": "done"
+    },
+    {
+      "id": "03-integrador",
+      "name": "03-integrador",
+      "order": 5,
+      "state": "done"
+    }
+  ]
+}
