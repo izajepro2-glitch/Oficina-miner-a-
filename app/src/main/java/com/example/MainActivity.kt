@@ -15,14 +15,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.ui.theme.MyApplicationTheme
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
-import com.google.firebase.ai.GenerativeModel
-import com.example.ui.theme.MyApplicationTheme
+import com.google.firebase.ai.generativeModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,7 +57,11 @@ fun OfficeMainScreen() {
         title = {
           Column {
             Text("Oficina Cursos Minería", fontWeight = FontWeight.Bold)
-            Text("izajepro2-glitch/oficina-cursos-mineria", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+              "izajepro2-glitch/Oficina-miner-a-",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
           }
         },
         colors = TopAppBarDefaults.topAppBarColors(
@@ -131,11 +136,11 @@ fun ProjectsTab() {
     """.trimIndent(),
     "proyectos/seguridad-minera-basica/seed.sql" to """
       -- seed.sql: Datos iniciales del curso de Seguridad Minera Básica
-      INSERT INTO modulos (titulo, orden, objetivos) VALUES 
+      INSERT INTO modulos (titulo, orden, objetivos) VALUES
       ('Introducción a los EPPs', 1, 'Conocer y usar correctamente el equipo de protección personal básico.'),
       ('Identificación de Peligros (IPERC)', 2, 'Detectar riesgos en zonas de tajo y planta.');
 
-      INSERT INTO lecciones (modulo_id, titulo, contenido) VALUES 
+      INSERT INTO lecciones (modulo_id, titulo, contenido) VALUES
       (1, 'Casco, Botas y Lentes', 'Uso obligatorio de casco con barbiquejo, botas con punta de acero y lentes de impacto.'),
       (2, 'Matriz IPERC en Terreno', 'Pasos para identificar peligros, evaluar riesgos y aplicar controles efectivos.');
     """.trimIndent(),
@@ -211,7 +216,13 @@ fun ProjectsTab() {
             }
           }
           Spacer(modifier = Modifier.height(8.dp))
-          Box(modifier = Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(8.dp)) {
+          Box(
+            modifier = Modifier
+              .weight(1f)
+              .fillMaxWidth()
+              .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
+              .padding(8.dp)
+          ) {
             LazyColumn {
               item {
                 Text(fileContent, style = MaterialTheme.typography.bodySmall)
@@ -292,7 +303,13 @@ fun RolesTab() {
             }
           }
           Spacer(modifier = Modifier.height(8.dp))
-          Box(modifier = Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(8.dp)) {
+          Box(
+            modifier = Modifier
+              .weight(1f)
+              .fillMaxWidth()
+              .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
+              .padding(8.dp)
+          ) {
             LazyColumn {
               item {
                 Text(roleContent, style = MaterialTheme.typography.bodySmall)
@@ -307,6 +324,11 @@ fun RolesTab() {
 
 @Composable
 fun AiOfficeTab() {
+  val context = LocalContext.current
+  var tokenInput by remember { mutableStateOf("") }
+  var showToken by remember { mutableStateOf(false) }
+  var hasSavedToken by remember { mutableStateOf(GitHubDispatchClient.getToken(context) != null) }
+
   var selectedRoleForAi by remember { mutableStateOf("Redactor") }
   var promptTopic by remember { mutableStateOf("Ventilación subterránea y gases tóxicos") }
   var aiOutput by remember { mutableStateOf("") }
@@ -315,17 +337,78 @@ fun AiOfficeTab() {
 
   Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
     Text("Simulador de Oficina IA (Tablet Ready)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-    Text("Ejecuta un rol sobre un proyecto usando Firebase AI / Gemini API", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-
-    Spacer(modifier = Modifier.height(16.dp))
-    OutlinedTextField(
-      value = promptTopic,
-      onValueChange = { promptTopic = it },
-      label = { Text("Tema o Proyecto Activo") },
-      modifier = Modifier.fillMaxWidth()
+    Text(
+      "Dispara main.yml en GitHub Actions o prueba Firebase AI",
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 
     Spacer(modifier = Modifier.height(12.dp))
+
+    // Bloque cifrado para guardar el token de GitHub solo en la tablet
+    Card(modifier = Modifier.fillMaxWidth()) {
+      Column(modifier = Modifier.padding(12.dp)) {
+        Text(
+          if (hasSavedToken) "Token GitHub: guardado en tablet" else "Token GitHub: no configurado",
+          fontWeight = FontWeight.Bold,
+          style = MaterialTheme.typography.bodyMedium
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+          value = tokenInput,
+          onValueChange = { tokenInput = it },
+          label = { Text("Pegar token fine-grained (github_pat_...)") },
+          singleLine = true,
+          visualTransformation = if (showToken) VisualTransformation.None else PasswordVisualTransformation(),
+          trailingIcon = {
+            IconButton(onClick = { showToken = !showToken }) {
+              Icon(
+                if (showToken) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = "Mostrar u ocultar token"
+              )
+            }
+          },
+          modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          Button(
+            onClick = {
+              if (tokenInput.isNotBlank()) {
+                GitHubDispatchClient.saveToken(context, tokenInput)
+                tokenInput = ""
+                hasSavedToken = true
+                aiOutput = "Token guardado de forma cifrada en la tablet."
+              }
+            },
+            modifier = Modifier.weight(1f)
+          ) {
+            Text("Guardar token")
+          }
+          if (hasSavedToken) {
+            OutlinedButton(
+              onClick = {
+                GitHubDispatchClient.clearToken(context)
+                hasSavedToken = false
+                aiOutput = "Token eliminado de la tablet."
+              }
+            ) {
+              Text("Borrar")
+            }
+          }
+        }
+      }
+    }
+
+    Spacer(modifier = Modifier.height(12.dp))
+    OutlinedTextField(
+      value = promptTopic,
+      onValueChange = { promptTopic = it },
+      label = { Text("Tema o Tarea para el Agente") },
+      modifier = Modifier.fillMaxWidth()
+    )
+
+    Spacer(modifier = Modifier.height(10.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       listOf("Redactor", "Editor", "Integrador").forEach { role ->
         FilterChip(
@@ -336,8 +419,38 @@ fun AiOfficeTab() {
       }
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(10.dp))
     Button(
+      onClick = {
+        isLoading = true
+        coroutineScope.launch {
+          val result = GitHubDispatchClient.dispatchWorkflow(
+            context = context,
+            project = "seguridad-minera-basica",
+            role = selectedRoleForAi,
+            task = promptTopic
+          )
+          aiOutput = result.fold(
+            onSuccess = { "$it Revisa la pestaña Actions en GitHub." },
+            onFailure = { "Error al disparar GitHub Actions: ${it.localizedMessage}" }
+          )
+          isLoading = false
+        }
+      },
+      enabled = !isLoading,
+      modifier = Modifier.fillMaxWidth()
+    ) {
+      if (isLoading) {
+        CircularProgressIndicator(modifier = Modifier.size(22.dp), color = MaterialTheme.colorScheme.onPrimary)
+      } else {
+        Icon(Icons.Default.PlayArrow, contentDescription = null)
+        Spacer(modifier = Modifier.width(8.dp))
+        Text("Disparar GitHub Actions ($selectedRoleForAi)")
+      }
+    }
+
+    Spacer(modifier = Modifier.height(8.dp))
+    OutlinedButton(
       onClick = {
         isLoading = true
         coroutineScope.launch {
@@ -345,7 +458,7 @@ fun AiOfficeTab() {
             val model = Firebase.ai.generativeModel("gemini-2.5-flash")
             val systemPrompt = when (selectedRoleForAi) {
               "Redactor" -> "Actúa como Redactor experto en minería. Genera guion y 3 lecciones de terreno para el tema: $promptTopic."
-              "Editor" -> "Actúa como Editor. Revisa la coherencia pedagógica y contraasta con schema.sql para el tema: $promptTopic."
+              "Editor" -> "Actúa como Editor. Revisa la coherencia pedagógica y contrasta con schema.sql para el tema: $promptTopic."
               else -> "Actúa como Integrador. Genera estructura HTML autocontenido para el curso de: $promptTopic."
             }
             val response = withContext(Dispatchers.IO) {
@@ -353,32 +466,36 @@ fun AiOfficeTab() {
             }
             aiOutput = response.text ?: "Sin respuesta del modelo."
           } catch (e: Exception) {
-            aiOutput = "Error al conectar con la API de IA: ${e.localizedMessage}. Asegúrese de configurar la clave en el panel de secretos si es necesario."
+            aiOutput = "Error Firebase AI: ${e.localizedMessage}"
           } finally {
             isLoading = false
           }
         }
       },
+      enabled = !isLoading,
       modifier = Modifier.fillMaxWidth()
     ) {
-      if (isLoading) {
-        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
-      } else {
-        Icon(Icons.Default.PlayArrow, contentDescription = null)
-        Spacer(modifier = Modifier.width(8.dp))
-        Text("Ejecutar Rol $selectedRoleForAi")
-      }
+      Text("Probar directo en Firebase AI")
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(12.dp))
     Card(modifier = Modifier.fillMaxWidth().weight(1f)) {
       Column(modifier = Modifier.padding(12.dp)) {
-        Text("Resultado del Agente IA", fontWeight = FontWeight.Bold)
+        Text("Estado / Resultado", fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Box(modifier = Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(8.dp)) {
+        Box(
+          modifier = Modifier
+            .weight(1f)
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
+            .padding(8.dp)
+        ) {
           LazyColumn {
             item {
-              Text(if (aiOutput.isEmpty()) "Seleccione un rol y ejecute para ver el resultado de los agentes." else aiOutput, style = MaterialTheme.typography.bodySmall)
+              Text(
+                if (aiOutput.isEmpty()) "Guarda tu token y toca Disparar GitHub Actions." else aiOutput,
+                style = MaterialTheme.typography.bodySmall
+              )
             }
           }
         }
@@ -397,30 +514,15 @@ fun TabletGuideTab() {
       item {
         Card(modifier = Modifier.fillMaxWidth()) {
           Column(modifier = Modifier.padding(16.dp)) {
-            Text("1. Subir Prototipo desde la Web de GitHub", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Text("1. Token en la Tablet", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.height(4.dp))
-            Text("• Descomprima `respaldo-cursos-mineria.tar.gz`.\n• En el repo `izajepro2-glitch/oficina-cursos-mineria`, cree la carpeta `proyectos/seguridad-minera-basica/`.\n• Suba `schema.sql`, `seed.sql` e `index.html` directamente usando el botón 'Add file -> Upload files' en GitHub.com desde su tablet.")
+            Text("• Pega el token fine-grained en Oficina IA y toca Guardar token.\n• Nunca lo escribas en el código ni en archivos del repo.")
           }
         }
       }
       item {
         Card(modifier = Modifier.fillMaxWidth()) {
           Column(modifier = Modifier.padding(16.dp)) {
-            Text("2. Automatización con GitHub Actions", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Text("2. Disparo desde la App", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.height(4.dp))
-            Text("• Cree el workflow `.github/workflows/run-role.yml` con `workflow_dispatch`.\n• Configure secretos necesarios en Settings > Secrets and variables > Actions si requiere API externa.")
-          }
-        }
-      }
-      item {
-        Card(modifier = Modifier.fillMaxWidth()) {
-          Column(modifier = Modifier.padding(16.dp)) {
-            Text("3. Reglas Clave", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-            Spacer(modifier = Modifier.height(4.dp))
-            Text("• Ejecución secuencial: 1 proyecto y 1 rol a la vez.\n• No inventar normativas ni credenciales.\n• Mantener README.md limpio sin textos rotos.")
-          }
-        }
-      }
-    }
-  }
-}
+            Text("• Elige rol y tema, luego toca Disparar GitHub Actions.\n• Verifica la ejecución en la pestaña Actions de GitHub."
