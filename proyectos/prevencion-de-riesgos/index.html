@@ -1,0 +1,1066 @@
+Este es un archivo HTML autocontenido que reúne el módulo 2 del curso de prevención de riesgos, con lecciones en terreno y una evaluación interactiva lista para usar en celular o escritorio.
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Módulo 2: Matriz IPER en la práctica. Curso de prevención de riesgos para profesionales recién titulados en Chile.">
+<title>Módulo 2 · Matriz IPER en la práctica</title>
+<style>
+  :root{
+    --brand:#0b4f6c;
+    --brand-2:#0e7490;
+    --accent:#f59e0b;
+    --ink:#0f172a;
+    --muted:#4b5b6b;
+    --line:#dbe4ec;
+    --bg:#f4f7fa;
+    --card:#ffffff;
+    --ok:#15803d;
+    --ok-bg:#e8f6ed;
+    --bad:#b91c1c;
+    --bad-bg:#fdecec;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 10px 28px rgba(15,23,42,.07);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%}
+  a{color:var(--brand-2)}
+
+  .wrap{
+    width:100%;
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 88% 8%, rgba(245,158,11,.22), transparent 45%),
+      linear-gradient(135deg,#0a3a52 0%,#0b4f6c 45%,#0e7490 100%);
+    color:#fff;
+    padding:clamp(32px,6vw,64px) 0 clamp(30px,5vw,52px);
+    border-bottom:4px solid var(--accent);
+  }
+  .eyebrow{
+    display:inline-block;
+    margin:0 0 14px;
+    padding:6px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+  }
+  .hero h1{
+    margin:0 0 16px;
+    font-size:clamp(1.7rem,4.6vw,2.7rem);
+    line-height:1.15;
+    letter-spacing:-.02em;
+  }
+  .hero-label{
+    margin:0 0 6px;
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#ffd48a;
+  }
+  .lead{
+    margin:0 0 16px;
+    max-width:74ch;
+    font-size:clamp(1rem,1.6vw,1.09rem);
+    color:#e6f2f7;
+  }
+  .hero-note{
+    margin:0 0 22px;
+    max-width:74ch;
+    padding:12px 16px;
+    border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    background:rgba(255,255,255,.10);
+    font-size:.94rem;
+    color:#eaf4f8;
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .chips li{
+    padding:6px 13px;
+    border-radius:999px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.24);
+    font-size:.82rem;
+    font-weight:600;
+    color:#f2f9fc;
+  }
+
+  /* ---------- TOC ---------- */
+  .toc{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:22px 0 0;
+  }
+  .toc a{
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--brand);
+    font-size:.85rem;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow:0 1px 2px rgba(15,23,42,.05);
+    transition:background .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .toc a:hover{background:#eef7fb;border-color:#b9d3e0;transform:translateY(-1px)}
+
+  /* ---------- CARDS / SECTIONS ---------- */
+  main{padding:26px 0 10px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:clamp(18px,3.2vw,32px);
+    margin-bottom:22px;
+  }
+  h2{
+    margin:0 0 18px;
+    padding-left:14px;
+    border-left:5px solid var(--accent);
+    font-size:clamp(1.2rem,2.6vw,1.5rem);
+    line-height:1.25;
+    letter-spacing:-.01em;
+  }
+  h3{
+    margin:0 0 10px;
+    font-size:clamp(1.05rem,2.1vw,1.2rem);
+    line-height:1.3;
+  }
+  h4{
+    margin:22px 0 10px;
+    font-size:.98rem;
+    letter-spacing:.01em;
+  }
+  p{margin:0 0 14px}
+  p:last-child{margin-bottom:0}
+  ul,ol{margin:0 0 14px;padding-left:1.25rem}
+  li{margin-bottom:6px}
+  li:last-child{margin-bottom:0}
+
+  .label{
+    display:block;
+    margin:22px 0 8px;
+    font-size:.74rem;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--brand-2);
+  }
+  .label:first-child{margin-top:0}
+
+  /* ---------- OBJETIVOS ---------- */
+  .objectives{
+    counter-reset:obj;
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:10px;
+  }
+  .objectives li{
+    counter-increment:obj;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin:0;
+    padding:14px 16px;
+    background:#f8fbfd;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .objectives li::before{
+    content:counter(obj);
+    flex:0 0 auto;
+    display:grid;
+    place-items:center;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;
+    font-size:.85rem;
+    font-weight:800;
+  }
+
+  /* ---------- NOTAS ---------- */
+  .note{
+    padding:14px 18px;
+    border-left:4px solid var(--accent);
+    border-radius:0 12px 12px 0;
+    background:#fff8e8;
+    font-size:.95rem;
+  }
+  .note strong{color:#8a5a00}
+
+  .grid-2{
+    display:grid;
+    gap:18px;
+    grid-template-columns:1fr;
+  }
+  @media (min-width:760px){
+    .grid-2{grid-template-columns:1fr 1fr}
+  }
+  .mini{
+    padding:16px 18px;
+    background:#f8fbfd;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .mini h4{margin:0 0 8px;font-size:.95rem;color:var(--brand)}
+  .mini ul{margin:0;padding-left:1.1rem;font-size:.94rem}
+
+  /* ---------- LECCIONES ---------- */
+  .lesson{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(16px,2.6vw,24px);
+    margin-bottom:18px;
+    background:#fff;
+  }
+  .lesson:last-child{margin-bottom:0}
+  .lesson-head{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:6px;
+  }
+  .lesson-num{
+    flex:0 0 auto;
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;
+    font-weight:800;
+    font-size:.95rem;
+  }
+  .lesson-head h3{margin:0;padding-top:3px}
+
+  .cierre{
+    margin-top:18px;
+    padding:12px 16px;
+    border-left:4px solid var(--brand-2);
+    border-radius:0 10px 10px 0;
+    background:#eaf5f8;
+    font-size:.94rem;
+  }
+  .cierre strong{color:var(--brand)}
+
+  /* ---------- TABLAS ---------- */
+  .table-wrap{
+    margin:14px 0 18px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:560px;
+    font-size:.9rem;
+  }
+  th,td{
+    padding:10px 13px;
+    text-align:left;
+    vertical-align:top;
+    border-bottom:1px solid var(--line);
+  }
+  thead th{
+    background:#eef4f8;
+    color:#0b3b52;
+    font-size:.76rem;
+    font-weight:800;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  tbody tr:nth-child(even){background:#fafcfe}
+  tbody tr:last-child td{border-bottom:none}
+  td strong{color:#0b3b52}
+
+  .pill{
+    display:inline-block;
+    padding:2px 10px;
+    border-radius:999px;
+    font-size:.76rem;
+    font-weight:800;
+    letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .pill-alto{background:#fde8e8;color:#9b1c1c}
+  .pill-medio{background:#fef3c7;color:#92400e}
+  .pill-bajo{background:#e6f6ec;color:#166534}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-intro{
+    margin:0 0 20px;
+    padding:14px 18px;
+    background:#f8fbfd;
+    border:1px solid var(--line);
+    border-radius:12px;
+    font-size:.94rem;
+  }
+  .question{
+    margin:0 0 16px;
+    padding:18px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#fff;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .question.is-correct{border-color:#9ed3b0;background:#fbfefc}
+  .question.is-incorrect{border-color:#e8a9a9;background:#fffbfb}
+  .q-text{
+    margin:0 0 14px;
+    font-weight:700;
+    font-size:1rem;
+    line-height:1.45;
+  }
+  .q-text .q-num{
+    display:inline-block;
+    margin-right:8px;
+    padding:1px 9px;
+    border-radius:999px;
+    background:#eef4f8;
+    color:var(--brand);
+    font-size:.8rem;
+    font-weight:800;
+  }
+  .option{
+    display:flex;
+    gap:11px;
+    align-items:flex-start;
+    margin-bottom:8px;
+    padding:10px 13px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.95rem;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .option:last-of-type{margin-bottom:0}
+  .option:hover{background:#f4f9fc;border-color:#b9d3e0}
+  .option input{
+    flex:0 0 auto;
+    margin:5px 0 0;
+    accent-color:var(--brand-2);
+    cursor:pointer;
+  }
+  .option.correct{background:var(--ok-bg);border-color:#9ed3b0}
+  .option.wrong{background:var(--bad-bg);border-color:#e8a9a9}
+  .option .opt-key{font-weight:800;color:var(--brand)}
+
+  .feedback{
+    margin-top:12px;
+    padding:12px 15px;
+    border-radius:10px;
+    border-left:4px solid var(--brand-2);
+    background:#f1f5f9;
+    font-size:.92rem;
+    line-height:1.55;
+  }
+  .question.is-correct .feedback{background:var(--ok-bg);border-left-color:var(--ok)}
+  .question.is-incorrect .feedback{background:var(--bad-bg);border-left-color:var(--bad)}
+  .feedback[hidden]{display:none}
+
+  .quiz-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+  }
+  .btn{
+    appearance:none;
+    border:0;
+    border-radius:999px;
+    padding:12px 26px;
+    font:inherit;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;
+    box-shadow:0 8px 18px rgba(11,79,108,.25);
+  }
+  .btn-primary:hover{box-shadow:0 10px 22px rgba(11,79,108,.32)}
+  .btn-ghost{
+    background:#fff;
+    color:var(--brand);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{background:#eef7fb;border-color:#b9d3e0}
+
+  .result{
+    margin-top:18px;
+    padding:18px 20px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:#f8fbfd;
+  }
+  .result[hidden]{display:none}
+  .result.pass{background:var(--ok-bg);border-color:#9ed3b0}
+  .result.fail{background:var(--bad-bg);border-color:#e8a9a9}
+  .result-score{
+    margin:0 0 6px;
+    font-size:1.15rem;
+    font-weight:800;
+    color:var(--brand);
+  }
+  .result.pass .result-score{color:var(--ok)}
+  .result.fail .result-score{color:var(--bad)}
+  .result-msg{margin:0;font-size:.95rem}
+  .result-note{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+
+  details.clave{
+    margin-top:18px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#f8fbfd;
+    padding:12px 16px;
+  }
+  details.clave summary{
+    cursor:pointer;
+    font-weight:700;
+    font-size:.93rem;
+    color:var(--brand);
+  }
+  details.clave p{margin:10px 0 0;font-size:.92rem}
+
+  /* ---------- ENTREGABLE ---------- */
+  .entregable{
+    padding:18px 20px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#eef7fb,#f8fbfd);
+    border:1px solid #cfe3ec;
+    font-size:.96rem;
+  }
+  .entregable strong{color:var(--brand)}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:26px 0 40px;
+    text-align:center;
+    font-size:.85rem;
+    color:var(--muted);
+  }
+  footer p{margin:0 0 4px}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+    .hero .lead,.hero-note,.chips li,.eyebrow{color:#000;background:none;border-color:#999}
+    .card,.lesson{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+    .toc,.quiz-actions,.btn{display:none !important}
+    .table-wrap{overflow:visible}
+    table{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Módulo 2 · Prevención de Riesgos</p>
+    <h1>Matriz IPER en la práctica</h1>
+
+    <p class="hero-label">Resumen ejecutivo</p>
+    <p class="lead">
+      La matriz IPER —Identificación de Peligros y Evaluación de Riesgos— es la herramienta de gestión
+      que permite ordenar los peligros de un área, evaluar su nivel de riesgo y definir controles antes
+      de que ocurra un incidente. Este módulo la lleva al terreno, con casos de minería subterránea y
+      rajo abierto, para que puedas aplicarla durante tus primeros 90 días de trabajo.
+    </p>
+    <p class="hero-note">
+      La matriz IPER no reemplaza la normativa vigente, los procedimientos internos de la faena, los
+      permisos de trabajo ni las instrucciones del supervisor. Es un instrumento de apoyo para tomar
+      decisiones y dejar registro de lo observado.
+    </p>
+
+    <ul class="chips">
+      <li>Duración: 90–120 min</li>
+      <li>Nivel: principiante–intermedio</li>
+      <li>4 lecciones en terreno</li>
+      <li>Evaluación de 3 preguntas</li>
+      <li>Entregable: matriz IPER aplicada</li>
+    </ul>
+
+    <nav class="toc" aria-label="Contenido del módulo">
+      <a href="#objetivos">Objetivos</a>
+      <a href="#marco">Marco normativo</a>
+      <a href="#lecciones">Lecciones en terreno</a>
+      <a href="#evaluacion">Evaluación</a>
+      <a href="#entregable">Entregable</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- OBJETIVOS -->
+  <section class="card" id="objetivos">
+    <h2>Objetivos operativos</h2>
+    <p>Al finalizar el módulo, el participante será capaz de:</p>
+    <ol class="objectives">
+      <li>Identificar peligros concretos en un área de trabajo de minería subterránea o rajo abierto y registrarlos en una matriz IPER.</li>
+      <li>Evaluar el nivel de riesgo utilizando probabilidad y consecuencia, y priorizar los riesgos altos.</li>
+      <li>Aplicar la jerarquía de controles en el orden correcto, dejando el EPP como última barrera de protección.</li>
+      <li>Completar la matriz con los hallazgos de una inspección rápida y registrar las acciones de cierre.</li>
+    </ol>
+  </section>
+
+  <!-- MARCO NORMATIVO + MATERIALES -->
+  <section class="card" id="marco">
+    <h2>Marco normativo y materiales</h2>
+
+    <div class="note">
+      <strong>Referencia normativa general.</strong> Este módulo se alinea con la Ley 16.744 (accidentes
+      del trabajo y enfermedades profesionales), el DS 594 (condiciones sanitarias y ambientales básicas
+      en los lugares de trabajo) y los DS 40 y DS 44, según corresponda y conforme a su versión vigente.
+      No se citan artículos específicos para evitar referencias desactualizadas o mal atribuidas: utiliza
+      siempre los textos oficiales vigentes y los procedimientos internos de la empresa.
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="mini">
+        <h4>Materiales de trabajo</h4>
+        <ul>
+          <li>Formato de matriz IPER.</li>
+          <li>Lista de verificación de EPP.</li>
+          <li>Registro de inspección.</li>
+          <li>Lápiz, tablero o soporte de terreno.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h4>Duración sugerida</h4>
+        <ul>
+          <li>90 a 120 minutos en total.</li>
+          <li>Recorrido en terreno con supervisor y cuadrilla.</li>
+          <li>Inspección rápida de 5 minutos por área.</li>
+          <li>Cierre y registro de la matriz al finalizar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECCIONES -->
+  <section class="card" id="lecciones">
+    <h2>Lecciones en terreno</h2>
+
+    <!-- LECCIÓN 1 -->
+    <article class="lesson">
+      <div class="lesson-head">
+        <span class="lesson-num" aria-hidden="true">1</span>
+        <h3>Recorrer el área y levantar peligros en la matriz IPER</h3>
+      </div>
+
+      <span class="label">Qué hacer</span>
+      <ol>
+        <li>Usar una matriz IPER con, al menos, las siguientes columnas: número, ubicación o tarea, peligro, situación observada, probabilidad, consecuencia, nivel de riesgo, controles existentes, controles requeridos, EPP, responsable y plazo.</li>
+        <li>Recorrer el área asignada junto con el supervisor y la cuadrilla. Observar, preguntar y no intervenir sin autorización.</li>
+        <li>Describir el peligro de forma concreta. Por ejemplo: “caída de rocas desde el techo en el frente de perforación”, no “techo malo”.</li>
+        <li>Asignar probabilidad y consecuencia según los criterios del módulo.</li>
+        <li>Registrar al menos tres peligros reales o simulados del área.</li>
+      </ol>
+
+      <span class="label">Caso práctico</span>
+      <p>
+        Técnico en prevención de riesgos en una mina subterránea, zona de perforación. Durante el
+        recorrido observa:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Peligro identificado</th>
+              <th>Situación observada</th>
+              <th>Probabilidad</th>
+              <th>Consecuencia</th>
+              <th>Nivel de riesgo</th>
+              <th>Control principal</th>
+              <th>EPP asociado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Caída de rocas desde el techo o hastiales</td>
+              <td>Frente de perforación sin fortificación reciente</td>
+              <td>Media</td>
+              <td>Grave</td>
+              <td><span class="pill pill-alto">Alto</span></td>
+              <td>Control de ingeniería: fortificación, limpieza y verificación del techo</td>
+              <td>Casco, botas de seguridad y guantes</td>
+            </tr>
+            <tr>
+              <td>Ruido del equipo de perforación</td>
+              <td>Operador expuesto a ruido durante toda la jornada</td>
+              <td>Alta</td>
+              <td>Grave</td>
+              <td><span class="pill pill-alto">Alto</span></td>
+              <td>Control de ingeniería: encapsulamiento, mantenimiento y aislamiento del equipo</td>
+              <td>Protección auditiva</td>
+            </tr>
+            <tr>
+              <td>Posible presencia de gases o vapores</td>
+              <td>Ventilación insuficiente en el frente de trabajo</td>
+              <td>Media</td>
+              <td>Grave o mortal</td>
+              <td><span class="pill pill-alto">Alto</span></td>
+              <td>Control de ingeniería: ventilación y monitoreo del aire</td>
+              <td>Respirador con filtro adecuado al contaminante identificado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cierre">
+        <strong>Criterio de cierre:</strong> la matriz contiene al menos tres peligros bien descritos,
+        con ubicación, probabilidad, consecuencia, nivel de riesgo y EPP preliminar.
+      </div>
+    </article>
+
+    <!-- LECCIÓN 2 -->
+    <article class="lesson">
+      <div class="lesson-head">
+        <span class="lesson-num" aria-hidden="true">2</span>
+        <h3>Evaluar el riesgo y aplicar la jerarquía de controles</h3>
+      </div>
+
+      <span class="label">Qué hacer</span>
+      <ol>
+        <li>Calcular el nivel de riesgo utilizando la matriz cualitativa de probabilidad y consecuencia.</li>
+        <li>Priorizar primero los riesgos altos. Si un riesgo alto no está controlado, detener la tarea y escalar según el procedimiento interno.</li>
+        <li>Aplicar la jerarquía de controles en orden: eliminación, sustitución, controles de ingeniería, controles administrativos y EPP.</li>
+        <li>Justificar por qué no fue posible eliminar o sustituir el peligro, cuando corresponda.</li>
+        <li>Definir el control requerido, el responsable y el plazo de implementación.</li>
+        <li>Verificar que el EPP no sea el único control frente a un riesgo alto.</li>
+      </ol>
+
+      <span class="label">Matriz cualitativa de riesgo</span>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Probabilidad</th>
+              <th>Consecuencia leve</th>
+              <th>Consecuencia grave</th>
+              <th>Consecuencia mortal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Baja</strong></td>
+              <td><span class="pill pill-bajo">Bajo</span></td>
+              <td><span class="pill pill-medio">Medio</span></td>
+              <td><span class="pill pill-alto">Alto</span></td>
+            </tr>
+            <tr>
+              <td><strong>Media</strong></td>
+              <td><span class="pill pill-medio">Medio</span></td>
+              <td><span class="pill pill-alto">Alto</span></td>
+              <td><span class="pill pill-alto">Alto</span></td>
+            </tr>
+            <tr>
+              <td><strong>Alta</strong></td>
+              <td><span class="pill pill-alto">Alto</span></td>
+              <td><span class="pill pill-alto">Alto</span></td>
+              <td><span class="pill pill-alto">Alto</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Criterio de decisión</h4>
+      <ul>
+        <li><span class="pill pill-alto">Riesgo alto</span> No iniciar o detener la tarea hasta implementar el control.</li>
+        <li><span class="pill pill-medio">Riesgo medio</span> Implementar control programado y mantener monitoreo.</li>
+        <li><span class="pill pill-bajo">Riesgo bajo</span> Verificar que los controles se mantengan y registrar la observación.</li>
+      </ul>
+
+      <span class="label">Jerarquía de controles</span>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nivel</th>
+              <th>Tipo de control</th>
+              <th>Ejemplo en faena</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Eliminación</td>
+              <td>Retirar la tarea o el equipo que genera el peligro.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Sustitución</td>
+              <td>Cambiar un equipo o producto por otro menos peligroso.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Ingeniería</td>
+              <td>Ventilación, barreras físicas, refuerzo del terreno, guardas, aislamiento de ruido.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>Administrativa</td>
+              <td>Procedimientos, permisos de trabajo, señalización, capacitación, rotación, inspecciones.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td>EPP</td>
+              <td>Casco, protección auditiva, respirador, guantes, botas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="label">Caso práctico</span>
+      <p>
+        En un rajo abierto se detecta un talud con desprendimiento de material. Peligro: “caída de
+        material desde el talud”. Probabilidad alta, consecuencia grave: riesgo alto.
+      </p>
+      <ul>
+        <li><strong>Eliminación:</strong> no siempre es posible retirar el talud.</li>
+        <li><strong>Sustitución:</strong> evaluar cambio de método de excavación o secuencia de trabajo.</li>
+        <li><strong>Ingeniería:</strong> estabilización del talud, banqueo, drenaje, barreras físicas y zona de exclusión.</li>
+        <li><strong>Administrativa:</strong> permiso de trabajo, inspección previa, señalización y control de acceso.</li>
+        <li><strong>EPP:</strong> casco, botas de seguridad y chaleco reflectante.</li>
+      </ul>
+      <p>
+        El EPP se utiliza, pero no reemplaza la estabilización del talud ni la zona de exclusión.
+      </p>
+
+      <div class="cierre">
+        <strong>Criterio de cierre:</strong> el riesgo está clasificado y el control principal sigue el
+        orden de la jerarquía, con el EPP como última barrera.
+      </div>
+    </article>
+
+    <!-- LECCIÓN 3 -->
+    <article class="lesson">
+      <div class="lesson-head">
+        <span class="lesson-num" aria-hidden="true">3</span>
+        <h3>Seleccionar y verificar el EPP</h3>
+      </div>
+
+      <span class="label">Qué hacer</span>
+      <ol>
+        <li>Para cada peligro de la matriz, definir el EPP necesario.</li>
+        <li>Verificar que el EPP sea adecuado al riesgo: certificación, filtro correcto, compatibilidad y ajuste.</li>
+        <li>Verificar disponibilidad, estado, uso correcto, mantenimiento y reemplazo.</li>
+        <li>Registrar en la matriz el EPP asignado y la verificación realizada en terreno.</li>
+      </ol>
+
+      <span class="label">Caso práctico</span>
+      <p>
+        En una zona de mina subterránea hay ruido, polvo en suspensión y riesgo de caída de objetos.
+        El EPP correcto incluye:
+      </p>
+      <ul>
+        <li>Protección auditiva para el ruido.</li>
+        <li>Respirador con filtro adecuado para el polvo.</li>
+        <li>Casco de seguridad con barbiquejo para caída de objetos.</li>
+        <li>Guantes y botas de seguridad según la tarea específica.</li>
+      </ul>
+      <div class="note">
+        <strong>Verificación en terreno:</strong> confirmar que el respirador sea adecuado al contaminante
+        identificado. Si existe presencia de gases, no basta un filtro para polvo; se requiere evaluación
+        y control de ingeniería antes de ingresar.
+      </div>
+
+      <div class="cierre">
+        <strong>Criterio de cierre:</strong> el EPP indicado en la matriz está asignado por peligro,
+        verificado en terreno y registrado.
+      </div>
+    </article>
+
+    <!-- LECCIÓN 4 -->
+    <article class="lesson">
+      <div class="lesson-head">
+        <span class="lesson-num" aria-hidden="true">4</span>
+        <h3>Inspección rápida y cierre de la matriz IPER</h3>
+      </div>
+
+      <span class="label">Qué hacer</span>
+      <ol>
+        <li>Realizar una inspección de 5 minutos en el área asignada.</li>
+        <li>Verificar controles de ingeniería, administrativos y EPP.</li>
+        <li>Registrar hallazgos: fecha, hora, área, responsable, condición observada, acción requerida y plazo.</li>
+        <li>Actualizar la matriz con los hallazgos.</li>
+        <li>Comunicar de inmediato los hallazgos críticos al supervisor.</li>
+      </ol>
+
+      <span class="label">Caso práctico</span>
+      <p>
+        El técnico inspecciona la zona de ruido y detecta que faltan protectores auditivos. También
+        verifica que la barrera física de ingeniería está instalada.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campo del registro</th>
+              <th>Contenido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hallazgo</strong></td>
+              <td>“Faltan protectores auditivos en zona de ruido”.</td>
+            </tr>
+            <tr>
+              <td><strong>Acción inmediata</strong></td>
+              <td>Retirar al personal expuesto hasta entregar la protección.</td>
+            </tr>
+            <tr>
+              <td><strong>Acción correctiva</strong></td>
+              <td>Entregar protectores auditivos, capacitar en uso y verificar ajuste.</td>
+            </tr>
+            <tr>
+              <td><strong>Responsable</strong></td>
+              <td>Supervisor del área.</td>
+            </tr>
+            <tr>
+              <td><strong>Plazo</strong></td>
+              <td>Inmediato.</td>
+            </tr>
+            <tr>
+              <td><strong>Cierre</strong></td>
+              <td>Verificar uso correcto y registrar evidencia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cierre">
+        <strong>Criterio de cierre:</strong> la matriz queda completa y la inspección queda registrada
+        con hallazgos, acciones y responsable.
+      </div>
+    </article>
+  </section>
+
+  <!-- EVALUACIÓN -->
+  <section class="card" id="evaluacion">
+    <h2>Evaluación interactiva</h2>
+
+    <p class="quiz-intro">
+      Responde las 3 preguntas y presiona <strong>Revisar respuestas</strong>. El criterio de aprobación
+      del módulo es de <strong>80% de acierto</strong>, es decir, 3 de 3 respuestas correctas.
+    </p>
+
+    <form id="quiz" novalidate>
+
+      <div class="question" data-answer="b" data-explanation="Antes de evaluar probabilidad o definir controles, debe describirse el peligro y el lugar donde ocurre. Una descripción concreta permite evaluar mejor el riesgo y seleccionar controles adecuados.">
+        <p class="q-text"><span class="q-num">Pregunta 1</span> En una matriz IPER, ¿cuál es el primer dato que se registra para cada peligro?</p>
+        <label class="option"><input type="radio" name="q1" value="a"><span><span class="opt-key">A)</span> El control aplicado.</span></label>
+        <label class="option"><input type="radio" name="q1" value="b"><span><span class="opt-key">B)</span> La descripción del peligro y su ubicación.</span></label>
+        <label class="option"><input type="radio" name="q1" value="c"><span><span class="opt-key">C)</span> La fecha de la inspección.</span></label>
+        <label class="option"><input type="radio" name="q1" value="d"><span><span class="opt-key">D)</span> El nombre del módulo.</span></label>
+        <div class="feedback" hidden></div>
+      </div>
+
+      <div class="question" data-answer="b" data-explanation="La jerarquía prioriza eliminar el peligro; luego sustituirlo; después aplicar controles de ingeniería; más tarde controles administrativos; y como última barrera, el EPP.">
+        <p class="q-text"><span class="q-num">Pregunta 2</span> Según la jerarquía de controles, ¿cuál es el orden correcto de aplicación, de mayor a menor eficacia?</p>
+        <label class="option"><input type="radio" name="q2" value="a"><span><span class="opt-key">A)</span> EPP, administrativa, ingeniería, sustitución, eliminación.</span></label>
+        <label class="option"><input type="radio" name="q2" value="b"><span><span class="opt-key">B)</span> Eliminación, sustitución, ingeniería, administrativa, EPP.</span></label>
+        <label class="option"><input type="radio" name="q2" value="c"><span><span class="opt-key">C)</span> Administrativa, ingeniería, sustitución, EPP, eliminación.</span></label>
+        <label class="option"><input type="radio" name="q2" value="d"><span><span class="opt-key">D)</span> Sustitución, eliminación, EPP, administrativa, ingeniería.</span></label>
+        <div class="feedback" hidden></div>
+      </div>
+
+      <div class="question" data-answer="b" data-explanation="Ruido fuerte → protectores auditivos; polvo en suspensión → respirador con filtro adecuado; caída de objetos → casco. Guantes y botas se usan para otros riesgos, como contacto o resbalones, pero no cubren los tres riesgos señalados.">
+        <p class="q-text"><span class="q-num">Pregunta 3</span> Un trabajador debe usar EPP frente a ruido fuerte, polvo en suspensión y riesgo de caída de objetos. ¿Cuál es el EPP correcto?</p>
+        <label class="option"><input type="radio" name="q3" value="a"><span><span class="opt-key">A)</span> Guantes, casco y botas.</span></label>
+        <label class="option"><input type="radio" name="q3" value="b"><span><span class="opt-key">B)</span> Protectores auditivos, respirador y casco.</span></label>
+        <label class="option"><input type="radio" name="q3" value="c"><span><span class="opt-key">C)</span> Respirador, guantes y botas.</span></label>
+        <label class="option"><input type="radio" name="q3" value="d"><span><span class="opt-key">D)</span> Protectores auditivos, guantes y casco.</span></label>
+        <div class="feedback" hidden></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button type="submit" class="btn btn-primary">Revisar respuestas</button>
+        <button type="button" class="btn btn-ghost" id="quiz-reset">Reiniciar</button>
+      </div>
+
+      <div class="result" id="quiz-result" role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <details class="clave">
+      <summary>Ver clave de respuestas</summary>
+      <p><strong>1-B · 2-B · 3-B.</strong> Criterio de aprobación: 3 de 3 respuestas correctas, equivalente a 100%, para cumplir con el mínimo de 80% de acierto.</p>
+    </details>
+  </section>
+
+  <!-- ENTREGABLE -->
+  <section class="card" id="entregable">
+    <h2>Entregable del módulo</h2>
+    <div class="entregable">
+      <p>
+        <strong>Matriz IPER aplicada</strong> a un área simulada o real, con al menos tres peligros
+        identificados, evaluación de probabilidad y consecuencia, nivel de riesgo, controles ordenados
+        según la jerarquía, EPP asociado y registro de inspección con acciones de cierre.
+      </p>
+      <p>
+        Este entregable se incorpora al portafolio profesional del participante y sirve como evidencia
+        concreta de trabajo en terreno durante una entrevista.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Módulo 2 · Matriz IPER en la práctica</strong></p>
+    <p>Curso práctico de prevención de riesgos para profesionales recién titulados · Chile</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('quiz');
+  if (!form) return;
+
+  var questions = Array.prototype.slice.call(form.querySelectorAll('.question'));
+  var result = document.getElementById('quiz-result');
+  var resetBtn = document.getElementById('quiz-reset');
+
+  function clearState() {
+    questions.forEach(function (q) {
+      q.classList.remove('is-correct', 'is-incorrect');
+      var fb = q.querySelector('.feedback');
+      fb.hidden = true;
+      fb.innerHTML = '';
+      Array.prototype.forEach.call(q.querySelectorAll('.option'), function (o) {
+        o.classList.remove('correct', 'wrong');
+      });
+    });
+    result.hidden = true;
+    result.className = 'result';
+    result.innerHTML = '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var correct = 0;
+    var unanswered = 0;
+
+    questions.forEach(function (q) {
+      var key = q.getAttribute('data-answer');
+      var explanation = q.getAttribute('data-explanation');
+      var chosen = q.querySelector('input[type="radio"]:checked');
+      var fb = q.querySelector('.feedback');
+      var correctInput = q.querySelector('input[value="' + key + '"]');
+      var correctOption = correctInput ? correctInput.closest('.option') : null;
+
+      q.classList.remove('is-correct', 'is-incorrect');
+      Array.prototype.forEach.call(q.querySelectorAll('.option'), function (o) {
+        o.classList.remove('correct', 'wrong');
+      });
+      if (correctOption) correctOption.classList.add('correct');
+
+      if (!chosen) {
+        unanswered++;
+        q.classList.add('is-incorrect');
+        fb.innerHTML = '<strong>Sin responder.</strong> ' + explanation;
+      } else if (chosen.value === key) {
+        correct++;
+        q.classList.add('is-correct');
+        fb.innerHTML = '<strong>Correcto.</strong> ' + explanation;
+      } else {
+        q.classList.add('is-incorrect');
+        var chosenOption = chosen.closest('.option');
+        if (chosenOption) chosenOption.classList.add('wrong');
+        fb.innerHTML = '<strong>Incorrecto.</strong> La alternativa correcta es <strong>' +
+          key.toUpperCase() + '</strong>. ' + explanation;
+      }
+      fb.hidden = false;
+    });
+
+    var total = questions.length;
+    var pct = Math.round((correct / total) * 100);
+    var pass = pct >= 80;
+
+    result.hidden = false;
+    result.className = 'result ' + (pass ? 'pass' : 'fail');
+    result.innerHTML =
+      '<p class="result-score">' + correct + ' de ' + total + ' respuestas correctas · ' + pct + '%</p>' +
+      '<p class="result-msg">' + (pass
+        ? 'Aprobado. Cumples el mínimo de 80% de acierto exigido para este módulo.'
+        : 'Aún no alcanzas el 80% de acierto. Repasa las lecciones y vuelve a intentarlo.') + '</p>' +
+      (unanswered ? '<p class="result-note">Tienes ' + unanswered + ' pregunta(s) sin responder.</p>' : '');
+
+    if (result.scrollIntoView) {
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  resetBtn.addEventListener('click', function () {
+    form.reset();
+    clearState();
+    if (form.scrollIntoView) {
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
+```
+### Módulo interactivo y estructura de aprendizaje
+
+La página combina contenido teórico con práctica guiada, pensada para que puedas recorrerla de principio a fin sin distracciones.
+
+- **Navegación clara:** el encabezado resume el módulo y los enlaces internos te llevan a objetivos, marco normativo, lecciones, evaluación y entregable.
+- **Lecciones en terreno:** cada una incluye pasos concretos, un caso práctico con tablas y un criterio de cierre que indica qué debe quedar registrado.
+- **Evaluación interactiva:** las tres preguntas se responden con botones de opción; al enviar, ves de inmediato si acertaste, la explicación y tu puntaje con el mínimo de 80% para aprobar.
+- **Diseño adaptable:** el CSS está embebido y usa una paleta sobria con tarjetas y tablas que se leen bien en celular y escritorio.
+---
+
+**Optimización:** Puedes ajustar el criterio de aprobación cambiando el valor `80` dentro del script de evaluación, o modificar las preguntas editando los atributos `data-answer` y `data-explanation` de cada bloque `.question`.
