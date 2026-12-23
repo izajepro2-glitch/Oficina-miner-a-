@@ -56,7 +56,53 @@ jobs:
           print(f"OK: {brief_path} actualizado.")
           EOF
 
-      - name: Ejecutar agente(s)
+      - name: Inicializar status.json
+        env:
+          PROJECT_NAME: ${{ inputs.project }}
+          SELECTED_ROLE: ${{ inputs.role }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'EOF'
+          import datetime, json, os
+
+          project = os.environ["PROJECT_NAME"].strip()
+          selected = os.environ["SELECTED_ROLE"].strip()
+          run_id = os.environ["RUN_ID"]
+          roles_order = [
+              "00-gerente-general",
+              "00-investigador",
+              "01-redactor",
+              "02-editor",
+              "03-integrador",
+          ]
+
+          out_dir = os.path.join("proyectos", project)
+          os.makedirs(out_dir, exist_ok=True)
+          status_path = os.path.join(out_dir, "status.json")
+
+          payload = {
+              "schema_version": 1,
+              "project": project,
+              "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "run": {
+                  "id": run_id,
+                  "mode": selected,
+                  "status": "running",
+                  "active_role": roles_order[0] if selected == "pipeline-completo" else selected,
+              },
+              "roles": [
+                  {"id": r, "name": r, "order": i + 1, "state": "pending"}
+                  for i, r in enumerate(roles_order)
+              ],
+          }
+
+          tmp = status_path + ".tmp"
+          with open(tmp, "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+          os.replace(tmp, status_path)
+          EOF
+
+      - name: Ejecutar agente(s) y actualizar status.json
         env:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
@@ -64,27 +110,67 @@ jobs:
           PROJECT_NAME: ${{ inputs.project }}
           SELECTED_ROLE: ${{ inputs.role }}
         run: |
-          if [ "$SELECTED_ROLE" = "pipeline-completo" ]; then
-            for ROLE in 00-gerente-general 00-investigador 01-redactor 02-editor 03-integrador; do
-              echo "========================================="
-              echo "Ejecutando rol: $ROLE"
-              echo "========================================="
-              ROLE_NAME="$ROLE" python3 scripts/run_agent.py
-            done
-          else
-            ROLE_NAME="$SELECTED_ROLE" python3 scripts/run_agent.py
-          fi
+          python3 - <<'EOF'
+          import datetime, json, os, subprocess, sys
 
-      - name: Realizar Commit y Push automático solo si hay cambios
+          project = os.environ["PROJECT_NAME"].strip()
+          selected = os.environ["SELECTED_ROLE"].strip()
+          status_path = os.path.join("proyectos", project, "status.json")
+
+          roles_to_run = (
+              ["00-gerente-general", "00-investigador", "01-redactor", "02-editor", "03-integrador"]
+              if selected == "pipeline-completo"
+              else [selected]
+          )
+
+          with open(status_path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          by_id = {r["id"]: r for r in data["roles"]}
+
+          for role in roles_to_run:
+              data["run"]["status"] = "running"
+              data["run"]["active_role"] = role
+              by_id[role]["state"] = "running"
+              data["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              with open(status_path + ".tmp", "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+              os.replace(status_path + ".tmp", status_path)
+
+              env = os.environ.copy()
+              env["ROLE_NAME"] = role
+              proc = subprocess.run(["python3", "scripts/run_agent.py"], env=env)
+
+              by_id[role]["state"] = "done" if proc.returncode == 0 else "error"
+              data["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              with open(status_path + ".tmp", "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+              os.replace(status_path + ".tmp", status_path)
+
+              if proc.returncode != 0:
+                  data["run"]["status"] = "error"
+                  with open(status_path + ".tmp", "w", encoding="utf-8") as f:
+                      json.dump(data, f, ensure_ascii=False, indent=2)
+                  os.replace(status_path + ".tmp", status_path)
+                  sys.exit(proc.returncode)
+
+          data["run"]["status"] = "done"
+          data["run"]["active_role"] = None
+          data["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          with open(status_path + ".tmp", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          os.replace(status_path + ".tmp", status_path)
+          EOF
+
+      - name: Commit y Push automático solo si hay cambios
         if: always()
         run: |
           git config --global user.name "AI Office Bot"
           git config --global user.email "bot@users.noreply.github.com"
           git add proyectos/
           if git diff --cached --quiet; then
-            echo "No hay cambios detectados en el directorio de proyectos."
+            echo "No hay cambios detectados en proyectos/."
           else
-            git commit -m "Agente Oficina: ${{ inputs.role }} en ${{ inputs.project }}"
+            git commit -m "Agente Oficina: ${{ inputs.role }} en ${{ inputs.project }} [skip ci]"
             git push
-            echo "Cambios confirmados y sincronizados en rama main."
           fi
