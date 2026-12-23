@@ -3,41 +3,101 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Oficina-miner-a- — Estado</title>
+  <title>Oficina-miner-a- — Estado y archivos</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #111317; color: #e8ecf1; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; margin-top: 1rem; }
+    .meta { opacity: .9; margin-bottom: .75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; margin: 1rem 0 1.5rem; }
     .card { background: #1a1f27; border: 1px solid #2b3340; border-radius: 10px; padding: .9rem; }
     .badge { display: inline-block; margin-top: .4rem; padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; }
     .done { background: #1d4ed8; }
     .running { background: #b45309; }
     .pending { background: #374151; }
     .error { background: #991b1b; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { background: #1a1f27; border: 1px solid #2b3340; border-radius: 8px; padding: .65rem .85rem; margin-bottom: .5rem; display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    small { opacity: .75; }
   </style>
 </head>
 <body>
   <h1 id="title">Oficina-miner-a-</h1>
-  <div id="meta">Cargando...</div>
-  <section id="roles" class="grid"></section>
-  <script>
-    const params = new URLSearchParams(location.search);
-    const project = params.get("project") || "izajes-mineria";
-    const url = `../proyectos/${encodeURIComponent(project)}/status.json?t=${Date.now()}`;
+  <div id="meta" class="meta">Cargando estado...</div>
 
-    fetch(url)
-      .then(r => { if (!r.ok) throw new Error("Sin status.json para " + project); return r.json(); })
-      .then(d => {
-        document.getElementById("title").textContent = `Oficina — ${d.project}`;
-        document.getElementById("meta").textContent =
-          `Estado: ${d.run?.status} | Activo: ${d.run?.active_role || "-"} | Actualizado: ${d.updated_at}`;
-        document.getElementById("roles").innerHTML = (d.roles || []).map(role => `
+  <h2>Turnos y roles</h2>
+  <section id="roles" class="grid"></section>
+
+  <h2 id="files-title">Archivos generados</h2>
+  <ul id="files"><li>Cargando archivos...</li></ul>
+
+  <script>
+    const OWNER = "izajepro2-glitch";
+    const REPO = "Oficina-miner-a-";
+    const BRANCH = "main";
+
+    const params = new URLSearchParams(location.search);
+    const project = (params.get("project") || "izajes-mineria").replace(/[^a-zA-Z0-9._-]/g, "");
+    const basePath = `proyectos/${encodeURIComponent(project)}`;
+
+    const statusUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${basePath}/status.json?t=${Date.now()}`;
+    const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${basePath}?ref=${BRANCH}`;
+
+    document.getElementById("files-title").textContent = `Archivos generados en proyectos/${project}/`;
+
+    async function loadStatus() {
+      const metaEl = document.getElementById("meta");
+      const rolesEl = document.getElementById("roles");
+
+      try {
+        const res = await fetch(statusUrl);
+        if (!res.ok) throw new Error(`Sin status.json (${res.status})`);
+        const d = await res.json();
+
+        document.getElementById("title").textContent = `Oficina — ${d.project || project}`;
+        metaEl.textContent =
+          `Estado: ${d.run?.status || "-"} | Activo: ${d.run?.active_role || "-"} | Actualizado: ${d.updated_at || "-"}`;
+
+        rolesEl.innerHTML = (d.roles || []).map(role => `
           <article class="card">
-            <div><strong>${role.order}. ${role.name}</strong></div>
+            <div><strong>${role.order ?? ""}. ${role.name || role.id}</strong></div>
             <span class="badge ${role.state || "pending"}">${role.state || "pending"}</span>
           </article>
-        `).join("");
-      })
-      .catch(e => { document.getElementById("meta").textContent = e.message; });
+        `).join("") || `<div class="card">Sin roles en status.json</div>`;
+      } catch (err) {
+        metaEl.textContent = `Estado: ${err.message}`;
+        rolesEl.innerHTML = "";
+      }
+    }
+
+    async function loadFiles() {
+      const filesEl = document.getElementById("files");
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error(`No se pudo listar carpeta (${res.status})`);
+        const items = await res.json();
+
+        if (!Array.isArray(items) || items.length === 0) {
+          filesEl.innerHTML = "<li>Carpeta vacía o sin archivos.</li>";
+          return;
+        }
+
+        filesEl.innerHTML = items
+          .filter(item => item.type === "file")
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map(item => `
+            <li>
+              <a href="${item.html_url}" target="_blank" rel="noopener noreferrer">${item.name}</a>
+              <small>${item.size} bytes</small>
+            </li>
+          `).join("");
+      } catch (err) {
+        filesEl.innerHTML = `<li>${err.message} (si el repo es privado, la API pública no responde sin token).</li>`;
+      }
+    }
+
+    loadStatus();
+    loadFiles();
   </script>
 </body>
 </html>
